@@ -268,10 +268,13 @@ def rooms_from_walls(walls, shape, scale=1.0, origin=(0, 0), min_area_px=60, clo
 
 # ---------------------------------------------------------------------------
 def vectorize(room_lab: np.ndarray, icon_lab: np.ndarray, room_prob: np.ndarray | None = None,
-              min_room_px: int = 60):
+              min_room_px: int = 60, wall_prob: np.ndarray | None = None, wall_thr: float = 0.5,
+              door_gap: float | None = None):
     """Convert label maps (HxW) into a plan graph in *pixel* units (see plan.to_metres for scaling)."""
     H, W = room_lab.shape
-    wall = ((room_lab == 2) | (icon_lab > 0)).astype(np.uint8)
+    # thin walls are often lost by arg-max; a lower threshold on the wall probability recovers them
+    wall_px = (wall_prob > wall_thr) if wall_prob is not None else (room_lab == 2)
+    wall = (wall_px | (icon_lab > 0)).astype(np.uint8)
     wall = cv2.morphologyEx(wall, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
     angle = dominant_angle(wall)
     rot = abs(angle) > 1.0
@@ -299,7 +302,7 @@ def vectorize(room_lab: np.ndarray, icon_lab: np.ndarray, room_prob: np.ndarray 
         if s1 - s0 >= 4:
             walls.append({"a": [c, s0], "b": [c, s1], "thickness": t})
     walls += _diag_segments(rest)
-    walls, bridges = _bridge_door_gaps(walls, max_gap=max(36.0, 7 * t_med))
+    walls, bridges = _bridge_door_gaps(walls, max_gap=door_gap if door_gap else max(36.0, 7 * t_med))
     walls = _close_gaps(walls, wall_r.shape)
 
     # ---------------- openings ----------------

@@ -69,25 +69,31 @@ def main(argv=None):
     ap.add_argument("--mode", default="mix")
     ap.add_argument("--time_budget_h", type=float, default=8.0)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--size", type=int, default=512)
+    ap.add_argument("--init", default="", help="warm-start from this checkpoint")
+    ap.add_argument("--warmup", type=float, default=0.05)
     a = ap.parse_args(argv)
     os.makedirs(a.out, exist_ok=True)
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     torch.backends.cudnn.benchmark = True
 
-    tr = PlanDataset(a.data, "train", mode=a.mode, augment=True)
-    va = PlanDataset(a.data, "val", mode="img", augment=False)
+    tr = PlanDataset(a.data, "train", mode=a.mode, augment=True, size=a.size)
+    va = PlanDataset(a.data, "val", mode="img", augment=False, size=a.size)
     if a.limit:
         tr.recs = tr.recs[: a.limit]; va.recs = va.recs[: max(2, a.limit // 4)]
     dl = DataLoader(tr, a.bs, shuffle=True, num_workers=a.workers, pin_memory=True, drop_last=True,
                     persistent_workers=a.workers > 0)
     dv = DataLoader(va, a.bs, shuffle=False, num_workers=a.workers)
 
-    model = PlanParser(pretrained=True).to(dev)
+    model = PlanParser(pretrained=not a.init).to(dev)
+    if a.init:
+        model.load_state_dict(torch.load(a.init, map_location=dev))
+        print("warm start from", a.init, flush=True)
     print(f"M2 PlanParser params: {n_params(model):.1f}M", flush=True)
     net = nn.DataParallel(model) if torch.cuda.device_count() > 1 else model
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-4)
     steps = a.epochs * len(dl)
-    sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=a.lr, total_steps=steps, pct_start=0.05)
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=a.lr, total_steps=steps, pct_start=a.warmup)
     scaler = torch.amp.GradScaler(enabled=dev.type == "cuda")
     best, hist, t0 = -1, [], time.time()
     for ep in range(a.epochs):
@@ -119,7 +125,9 @@ def main(argv=None):
     model.load_state_dict(torch.load(os.path.join(a.out, "m2_planparser.pt"), map_location=dev))
     res = {}
     for mode in ("img", "clean", "sketch"):
-        te = PlanDataset(a.data, "test", mode=mode, augment=False)
+        if mode == "sketch" and not os.path.exists(os.path.join(a.data, "test", "0000_sk0.jpg")):
+            continue
+        te = PlanDataset(a.data, "test", mode=mode, augment=False, size=a.size)
         if a.limit:
             te.recs = te.recs[: max(2, a.limit // 4)]
         res[mode] = evaluate(model, DataLoader(te, a.bs, num_workers=a.workers), dev)

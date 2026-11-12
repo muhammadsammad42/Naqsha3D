@@ -33,7 +33,9 @@ def _seed(s: str) -> int:
 
 
 def process(args):
-    root, out, split, i, pid, n_sketch = args
+    root, out, split, i, pid, n_sketch, size = args
+    global SIZE
+    SIZE = size
     d = os.path.join(root, pid.strip("/"))
     try:
         ann = C.parse_svg(os.path.join(d, "model.svg"))
@@ -74,14 +76,16 @@ def main(argv=None):
     ap.add_argument("--workers", type=int, default=os.cpu_count())
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--train_sketches", type=int, default=6)
+    ap.add_argument("--size", type=int, default=512)
+    ap.add_argument("--no_sketches", action="store_true", help="labels/images only (e.g. for high-res M2)")
     a = ap.parse_args(argv)
     for split in ("train", "val", "test"):
         os.makedirs(os.path.join(a.out, split), exist_ok=True)
         ids = [l.strip() for l in open(os.path.join(a.root, f"{split}.txt")) if l.strip()]
         if a.limit:
             ids = ids[: a.limit]
-        ns = a.train_sketches if split == "train" else 1
-        jobs = [(a.root, a.out, split, i, pid, ns) for i, pid in enumerate(ids)]
+        ns = 0 if a.no_sketches else (a.train_sketches if split == "train" else 1)
+        jobs = [(a.root, a.out, split, i, pid, ns, a.size) for i, pid in enumerate(ids)]
         t = time.time()
         recs = []
         with Pool(a.workers) as pool:
