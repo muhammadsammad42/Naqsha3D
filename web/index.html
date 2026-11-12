@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Naqsha3D</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="importmap">
+    {"imports": {"three": "/static/vendor/three/three.module.js",
+                 "three/addons/": "/static/vendor/three/addons/"}}
+  </script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo" aria-hidden="true">◧</span> Naqsha3D <small>sketch → walkable 3D home</small></div>
+  <div class="status" id="status">loading models…</div>
+</header>
+
+<div class="layout">
+  <aside class="panel" id="panel">
+    <section id="upload-section">
+      <h2>1 · Sketch</h2>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="image/*" capture="environment" hidden>
+        <span id="drop-text">Drop a photo of a floor-plan sketch, or <u>browse / use camera</u></span>
+        <img id="preview" alt="" hidden>
+      </label>
+      <div class="row">
+        <label>Plot size
+          <select id="plot">
+            <option value="">auto (from wall thickness)</option>
+          </select>
+        </label>
+        <label>or overall width (ft)
+          <input type="number" id="width" min="0" step="1" placeholder="e.g. 35">
+        </label>
+      </div>
+      <div class="row toggles">
+        <label><input type="checkbox" id="use-m1" checked> Clean sketch with M1</label>
+        <label><input type="checkbox" id="furnish" checked> Furnish with M3</label>
+      </div>
+      <div class="row">
+        <button class="primary" id="go" disabled>Generate 3D home</button>
+        <button id="demo" title="Load a sample 10-marla house">Demo house</button>
+      </div>
+    </section>
+
+    <section id="steps" hidden>
+      <h2>2 · Pipeline</h2>
+      <div class="thumbs">
+        <figure><img id="img-input" alt="normalised input"><figcaption>input</figcaption></figure>
+        <figure><img id="img-clean" alt="M1 clean plan"><figcaption>M1 clean</figcaption></figure>
+        <figure><img id="img-parse" alt="M2 parse"><figcaption>M2 parse</figcaption></figure>
+      </div>
+      <p class="muted" id="timing"></p>
+    </section>
+
+    <section id="rooms-section" hidden>
+      <h2>3 · Rooms <small class="muted">(tap a type to correct it)</small></h2>
+      <ul id="rooms" class="rooms"></ul>
+    </section>
+
+    <section id="edit-section" hidden>
+      <h2>4 · Edit in English or اردو</h2>
+      <div id="chat" class="chat" aria-live="polite"></div>
+      <form id="edit-form" class="row">
+        <input id="edit-text" dir="auto" autocomplete="off" placeholder="make the kitchen 2 feet bigger / کچن کو بڑا کر دیں">
+        <button class="primary" type="submit">Send</button>
+      </form>
+      <div class="row chips" id="examples"></div>
+      <div class="row">
+        <button id="undo">Undo</button>
+        <button id="refurnish">Re-furnish all</button>
+      </div>
+    </section>
+
+    <section id="export-section" hidden>
+      <h2>5 · Share &amp; export</h2>
+      <div class="row wrap">
+        <button id="share">Copy share link</button>
+        <button id="pdf">PDF plan</button>
+        <button id="glb">GLB</button>
+        <button id="obj">OBJ</button>
+        <button id="json">JSON</button>
+      </div>
+    </section>
+  </aside>
+
+  <main class="viewport" id="viewport">
+    <div class="toolbar">
+      <button id="mode-orbit" class="on">Orbit</button>
+      <button id="mode-top">Top view</button>
+      <button id="mode-walk" title="Click a room to walk inside">Walk</button>
+      <label><input type="checkbox" id="show-labels" checked> Labels</label>
+      <label><input type="checkbox" id="show-furn" checked> Furniture</label>
+    </div>
+    <div class="hint" id="hint">Upload a sketch or load the demo house to start.</div>
+    <div class="busy" id="busy" hidden><div class="spinner"></div><span id="busy-text">Working…</span></div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

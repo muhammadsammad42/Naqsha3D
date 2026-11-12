@@ -1,0 +1,88 @@
+[{"stream_name":"stderr","time":1.045952005,"data":"/kaggle/src/script.py:5: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":1.045998214,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(_PKG))).extractall(\"/kaggle/tmp/src\")\n"}
+,{"stream_name":"stdout","time":5.887860633,"data":"\n"}
+,{"stream_name":"stdout","time":17.609292876,"data":"/kaggle/input/notebooks/abdullah36603/naqsha3d-prep/cc512 /kaggle/input/naqsha3d-m1-weights/m1_sketch2plan_G.pt /kaggle/input/notebooks/abdullah36603/naqsha3d-m2/m2/m2_planparser.pt\n"}
+,{"stream_name":"stderr","time":84.096709744,"data":"Downloading: \"https://github.com/toshas/torch-fidelity/releases/download/v0.2.0/weights-inception-2015-12-05-6726825d.pth\" to /root/.cache/torch/hub/checkpoints/weights-inception-2015-12-05-6726825d.pth\n"}
+,{"stream_name":"stderr","time":84.842752116,"data":"\r  0%|          | 0.00/91.2M [00:00\u003c?, ?B/s]\r  9%|▉         | 8.38M/91.2M [00:00\u003c00:00, 87.6MB/s]\r 39%|███▉      | 35.8M/91.2M [00:00\u003c00:00, 204MB/s] \r 64%|██████▍   | 58.5M/91.2M [00:00\u003c00:00, 220MB/s]\r 88%|████████▊ | 80.5M/91.2M [00:00\u003c00:00, 224MB/s]\r100%|██████████| 91.2M/91.2M [00:00\u003c00:00, 214MB/s]\n"}
+,{"stream_name":"stdout","time":97.036163456,"data":"M1 TEST {\"n_test\": 400, \"ssim_m1\": 0.8209880374348331, \"ssim_raw_sketch\": 0.7099898387117085, \"fid_m1\": 152.3496856689453, \"fid_raw_sketch\": 125.44123077392578}\n"}
+,{"stream_name":"stdout","time":102.008905063,"data":"eval 0\n"}
+,{"stream_name":"stdout","time":152.80405368,"data":"eval 50\n"}
+,{"stream_name":"stdout","time":201.370784366,"data":"eval 100\n"}
+,{"stream_name":"stdout","time":251.890268283,"data":"eval 150\n"}
+,{"stream_name":"stdout","time":302.928037868,"data":"eval 200\n"}
+,{"stream_name":"stdout","time":353.143495212,"data":"eval 250\n"}
+,{"stream_name":"stdout","time":398.990826003,"data":"eval 300\n"}
+,{"stream_name":"stdout","time":444.125817201,"data":"eval 350\n"}
+,{"stream_name":"stdout","time":489.473704173,"data":"{\n"}
+,{"stream_name":"stdout","time":489.47374253,"data":" \"img\": {\n"}
+,{"stream_name":"stdout","time":489.473749405,"data":"  \"wall_iou\": 0.7873281413099513,\n"}
+,{"stream_name":"stdout","time":489.473755042,"data":"  \"room_miou\": 0.6513046608818227,\n"}
+,{"stream_name":"stdout","time":489.473760442,"data":"  \"n\": 400,\n"}
+,{"stream_name":"stdout","time":489.473765518,"data":"  \"window_precision\": 0.8482341711740375,\n"}
+,{"stream_name":"stdout","time":489.4737708,"data":"  \"window_recall\": 0.8225856217216908,\n"}
+,{"stream_name":"stdout","time":489.473793752,"data":"  \"window_f1\": 0.8352130325814535,\n"}
+,{"stream_name":"stdout","time":489.473799484,"data":"  \"window_pixel_iou\": 0.759009838239631,\n"}
+,{"stream_name":"stdout","time":489.473810504,"data":"  \"door_precision\": 0.8644939965694682,\n"}
+,{"stream_name":"stdout","time":489.47381642,"data":"  \"door_recall\": 0.8763040238450075,\n"}
+,{"stream_name":"stdout","time":489.473822033,"data":"  \"door_f1\": 0.8703589490563711,\n"}
+,{"stream_name":"stdout","time":489.473827773,"data":"  \"door_pixel_iou\": 0.6703552228575027,\n"}
+,{"stream_name":"stdout","time":489.473833506,"data":"  \"room_count_exact\": 0.14,\n"}
+,{"stream_name":"stdout","time":489.473838904,"data":"  \"room_count_within1\": 0.4775,\n"}
+,{"stream_name":"stdout","time":489.473845292,"data":"  \"room_count_mae\": 1.97\n"}
+,{"stream_name":"stdout","time":489.473851228,"data":" },\n"}
+,{"stream_name":"stdout","time":489.473856772,"data":" \"clean\": {\n"}
+,{"stream_name":"stdout","time":489.473879544,"data":"  \"wall_iou\": 0.994632585181028,\n"}
+,{"stream_name":"stdout","time":489.473895759,"data":"  \"room_miou\": 0.5447148061451893,\n"}
+,{"stream_name":"stdout","time":489.47389995,"data":"  \"n\": 400,\n"}
+,{"stream_name":"stdout","time":489.473904101,"data":"  \"window_precision\": 0.982176957352005,\n"}
+,{"stream_name":"stdout","time":489.473908259,"data":"  \"window_recall\": 0.9521752545510644,\n"}
+,{"stream_name":"stdout","time":489.473912508,"data":"  \"window_f1\": 0.9669434435218549,\n"}
+,{"stream_name":"stdout","time":489.47391685,"data":"  \"window_pixel_iou\": 0.988018407260291,\n"}
+,{"stream_name":"stdout","time":489.473921039,"data":"  \"door_precision\": 0.9849457058242843,\n"}
+,{"stream_name":"stdout","time":489.473925164,"data":"  \"door_recall\": 0.9913065076999503,\n"}
+,{"stream_name":"stdout","time":489.47392933,"data":"  \"door_f1\": 0.9881158702649171,\n"}
+,{"stream_name":"stdout","time":489.473933421,"data":"  \"door_pixel_iou\": 0.9896359624695353\n"}
+,{"stream_name":"stdout","time":489.473937398,"data":" },\n"}
+,{"stream_name":"stdout","time":489.473941331,"data":" \"sketch_direct\": {\n"}
+,{"stream_name":"stdout","time":489.47394545,"data":"  \"wall_iou\": 0.5683118209845734,\n"}
+,{"stream_name":"stdout","time":489.473949716,"data":"  \"room_miou\": 0.19524109408486598,\n"}
+,{"stream_name":"stdout","time":489.47395405,"data":"  \"n\": 400,\n"}
+,{"stream_name":"stdout","time":489.473967562,"data":"  \"window_precision\": 0.36432865731462927,\n"}
+,{"stream_name":"stdout","time":489.473971952,"data":"  \"window_recall\": 0.2804689910521444,\n"}
+,{"stream_name":"stdout","time":489.473976019,"data":"  \"window_f1\": 0.3169456066945607,\n"}
+,{"stream_name":"stdout","time":489.473980239,"data":"  \"window_pixel_iou\": 0.22305981663604163,\n"}
+,{"stream_name":"stdout","time":489.473984547,"data":"  \"door_precision\": 0.598031598031598,\n"}
+,{"stream_name":"stdout","time":489.473988782,"data":"  \"door_recall\": 0.5735221063089916,\n"}
+,{"stream_name":"stdout","time":489.473992977,"data":"  \"door_f1\": 0.5855204767338658,\n"}
+,{"stream_name":"stdout","time":489.473997202,"data":"  \"door_pixel_iou\": 0.40524879128321883,\n"}
+,{"stream_name":"stdout","time":489.474001562,"data":"  \"room_count_exact\": 0.12,\n"}
+,{"stream_name":"stdout","time":489.474005927,"data":"  \"room_count_within1\": 0.375,\n"}
+,{"stream_name":"stdout","time":489.474010107,"data":"  \"room_count_mae\": 2.47\n"}
+,{"stream_name":"stdout","time":489.474014251,"data":" },\n"}
+,{"stream_name":"stdout","time":489.474018138,"data":" \"sketch_m1\": {\n"}
+,{"stream_name":"stdout","time":489.474022227,"data":"  \"wall_iou\": 0.5838331442933377,\n"}
+,{"stream_name":"stdout","time":489.474026383,"data":"  \"room_miou\": 0.21678868433396678,\n"}
+,{"stream_name":"stdout","time":489.474030548,"data":"  \"n\": 400,\n"}
+,{"stream_name":"stdout","time":489.474034121,"data":"  \"window_precision\": 0.5404178019981835,\n"}
+,{"stream_name":"stdout","time":489.474038244,"data":"  \"window_recall\": 0.183585313174946,\n"}
+,{"stream_name":"stdout","time":489.474042339,"data":"  \"window_f1\": 0.2740672501151543,\n"}
+,{"stream_name":"stdout","time":489.474046383,"data":"  \"window_pixel_iou\": 0.26136251230876345,\n"}
+,{"stream_name":"stdout","time":489.474050582,"data":"  \"door_precision\": 0.2313508064516129,\n"}
+,{"stream_name":"stdout","time":489.474054705,"data":"  \"door_recall\": 0.11400894187779434,\n"}
+,{"stream_name":"stdout","time":489.474058837,"data":"  \"door_f1\": 0.15274542429284527,\n"}
+,{"stream_name":"stdout","time":489.474067428,"data":"  \"door_pixel_iou\": 0.1788315348770226,\n"}
+,{"stream_name":"stdout","time":489.4740717,"data":"  \"room_count_exact\": 0.085,\n"}
+,{"stream_name":"stdout","time":489.474075851,"data":"  \"room_count_within1\": 0.2925,\n"}
+,{"stream_name":"stdout","time":489.474080045,"data":"  \"room_count_mae\": 2.8125\n"}
+,{"stream_name":"stdout","time":489.474084432,"data":" },\n"}
+,{"stream_name":"stdout","time":489.474088407,"data":" \"sketch_to_graph_seconds_mean\": 0.21985873841402823,\n"}
+,{"stream_name":"stdout","time":489.474092785,"data":" \"device\": \"cuda\",\n"}
+,{"stream_name":"stdout","time":489.474097061,"data":" \"n\": 400\n"}
+,{"stream_name":"stdout","time":489.474101119,"data":"}\n"}
+,{"stream_name":"stderr","time":498.476403154,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":498.47646065,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":498.754890636,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":498.754918238,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":499.628609974,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":500.741878061,"data":"[NbConvertApp] Writing 362269 bytes to __results__.html\n"}
+]

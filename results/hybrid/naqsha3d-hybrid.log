@@ -1,0 +1,101 @@
+[{"stream_name":"stderr","time":0.881801824,"data":"/kaggle/src/script.py:5: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":0.881846489,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(_PKG))).extractall(\"/kaggle/tmp/src\")\n"}
+,{"stream_name":"stdout","time":514.348734117,"data":"{\n"}
+,{"stream_name":"stdout","time":514.348776187,"data":" \"sketch-\u003eM2ft\": {\n"}
+,{"stream_name":"stdout","time":514.348780919,"data":"  \"wall_iou\": 0.62,\n"}
+,{"stream_name":"stdout","time":514.348784173,"data":"  \"room_miou\": 0.482,\n"}
+,{"stream_name":"stdout","time":514.348787311,"data":"  \"n\": 400,\n"}
+,{"stream_name":"stdout","time":514.348790451,"data":"  \"window_precision\": 0.676,\n"}
+,{"stream_name":"stdout","time":514.348793509,"data":"  \"window_recall\": 0.586,\n"}
+,{"stream_name":"stdout","time":514.348796425,"data":"  \"window_f1\": 0.628,\n"}
+,{"stream_name":"stdout","time":514.348799345,"data":"  \"window_pixel_iou\": 0.533,\n"}
+,{"stream_name":"stdout","time":514.348802225,"data":"  \"door_precision\": 0.677,\n"}
+,{"stream_name":"stdout","time":514.348805137,"data":"  \"door_recall\": 0.664,\n"}
+,{"stream_name":"stdout","time":514.348807994,"data":"  \"door_f1\": 0.671,\n"}
+,{"stream_name":"stdout","time":514.348810957,"data":"  \"door_pixel_iou\": 0.491,\n"}
+,{"stream_name":"stdout","time":514.348813839,"data":"  \"room_count_exact\": 0.17,\n"}
+,{"stream_name":"stdout","time":514.348816744,"data":"  \"room_count_within1\": 0.43,\n"}
+,{"stream_name":"stdout","time":514.348819662,"data":"  \"room_count_mae\": 2.053,\n"}
+,{"stream_name":"stdout","time":514.348822647,"data":"  \"room_count_mean_pred\": 9.178,\n"}
+,{"stream_name":"stdout","time":514.348825937,"data":"  \"room_count_mean_gt\": 10.77\n"}
+,{"stream_name":"stdout","time":514.348828879,"data":" },\n"}
+,{"stream_name":"stdout","time":514.348831714,"data":" \"M1-\u003eM2ft\": {\n"}
+,{"stream_name":"stdout","time":514.348834685,"data":"  \"wall_iou\": 0.636,\n"}
+,{"stream_name":"stdout","time":514.348837617,"data":"  \"room_miou\": 0.485,\n"}
+,{"stream_name":"stdout","time":514.348840509,"data":"  \"n\": 400,\n"}
+,{"stream_name":"stdout","time":514.348843362,"data":"  \"window_precision\": 0.607,\n"}
+,{"stream_name":"stdout","time":514.348846259,"data":"  \"window_recall\": 0.463,\n"}
+,{"stream_name":"stdout","time":514.348849134,"data":"  \"window_f1\": 0.525,\n"}
+,{"stream_name":"stdout","time":514.348851997,"data":"  \"window_pixel_iou\": 0.479,\n"}
+,{"stream_name":"stdout","time":514.348854882,"data":"  \"door_precision\": 0.65,\n"}
+,{"stream_name":"stdout","time":514.34885777,"data":"  \"door_recall\": 0.637,\n"}
+,{"stream_name":"stdout","time":514.34886064,"data":"  \"door_f1\": 0.643,\n"}
+,{"stream_name":"stdout","time":514.348863547,"data":"  \"door_pixel_iou\": 0.48,\n"}
+,{"stream_name":"stdout","time":514.348866429,"data":"  \"room_count_exact\": 0.147,\n"}
+,{"stream_name":"stdout","time":514.348869329,"data":"  \"room_count_within1\": 0.417,\n"}
+,{"stream_name":"stdout","time":514.348872333,"data":"  \"room_count_mae\": 2.107,\n"}
+,{"stream_name":"stdout","time":514.348875237,"data":"  \"room_count_mean_pred\": 9.047,\n"}
+,{"stream_name":"stdout","time":514.348878128,"data":"  \"room_count_mean_gt\": 10.77\n"}
+,{"stream_name":"stdout","time":514.348881119,"data":" },\n"}
+,{"stream_name":"stdout","time":514.348883925,"data":" \"hybrid_icons_m1\": {\n"}
+,{"stream_name":"stdout","time":514.348886795,"data":"  \"wall_iou\": 0.636,\n"}
+,{"stream_name":"stdout","time":514.348898093,"data":"  \"room_miou\": 0.481,\n"}
+,{"stream_name":"stdout","time":514.348900713,"data":"  \"n\": 400,\n"}
+,{"stream_name":"stdout","time":514.348903007,"data":"  \"window_precision\": 0.607,\n"}
+,{"stream_name":"stdout","time":514.348905329,"data":"  \"window_recall\": 0.463,\n"}
+,{"stream_name":"stdout","time":514.348907607,"data":"  \"window_f1\": 0.525,\n"}
+,{"stream_name":"stdout","time":514.348909889,"data":"  \"window_pixel_iou\": 0.479,\n"}
+,{"stream_name":"stdout","time":514.348912196,"data":"  \"door_precision\": 0.65,\n"}
+,{"stream_name":"stdout","time":514.348914494,"data":"  \"door_recall\": 0.637,\n"}
+,{"stream_name":"stdout","time":514.348916786,"data":"  \"door_f1\": 0.643,\n"}
+,{"stream_name":"stdout","time":514.348919082,"data":"  \"door_pixel_iou\": 0.48,\n"}
+,{"stream_name":"stdout","time":514.348921379,"data":"  \"room_count_exact\": 0.14,\n"}
+,{"stream_name":"stdout","time":514.348923702,"data":"  \"room_count_within1\": 0.42,\n"}
+,{"stream_name":"stdout","time":514.348926023,"data":"  \"room_count_mae\": 2.11,\n"}
+,{"stream_name":"stdout","time":514.34892834,"data":"  \"room_count_mean_pred\": 9.035,\n"}
+,{"stream_name":"stdout","time":514.348930655,"data":"  \"room_count_mean_gt\": 10.77\n"}
+,{"stream_name":"stdout","time":514.348932964,"data":" },\n"}
+,{"stream_name":"stdout","time":514.348935186,"data":" \"hybrid_icons_sketch\": {\n"}
+,{"stream_name":"stdout","time":514.348937521,"data":"  \"wall_iou\": 0.636,\n"}
+,{"stream_name":"stdout","time":514.348939825,"data":"  \"room_miou\": 0.481,\n"}
+,{"stream_name":"stdout","time":514.348942117,"data":"  \"n\": 400,\n"}
+,{"stream_name":"stdout","time":514.348944379,"data":"  \"window_precision\": 0.676,\n"}
+,{"stream_name":"stdout","time":514.348946698,"data":"  \"window_recall\": 0.586,\n"}
+,{"stream_name":"stdout","time":514.348949011,"data":"  \"window_f1\": 0.628,\n"}
+,{"stream_name":"stdout","time":514.348951307,"data":"  \"window_pixel_iou\": 0.533,\n"}
+,{"stream_name":"stdout","time":514.348953608,"data":"  \"door_precision\": 0.677,\n"}
+,{"stream_name":"stdout","time":514.348955935,"data":"  \"door_recall\": 0.664,\n"}
+,{"stream_name":"stdout","time":514.348958247,"data":"  \"door_f1\": 0.671,\n"}
+,{"stream_name":"stdout","time":514.348960539,"data":"  \"door_pixel_iou\": 0.491,\n"}
+,{"stream_name":"stdout","time":514.348962844,"data":"  \"room_count_exact\": 0.15,\n"}
+,{"stream_name":"stdout","time":514.348965156,"data":"  \"room_count_within1\": 0.448,\n"}
+,{"stream_name":"stdout","time":514.348967483,"data":"  \"room_count_mae\": 2.033,\n"}
+,{"stream_name":"stdout","time":514.348969817,"data":"  \"room_count_mean_pred\": 9.197,\n"}
+,{"stream_name":"stdout","time":514.348972229,"data":"  \"room_count_mean_gt\": 10.77\n"}
+,{"stream_name":"stdout","time":514.34897463,"data":" },\n"}
+,{"stream_name":"stdout","time":514.3489768540001,"data":" \"hybrid_icons_union\": {\n"}
+,{"stream_name":"stdout","time":514.348979187,"data":"  \"wall_iou\": 0.636,\n"}
+,{"stream_name":"stdout","time":514.348981481,"data":"  \"room_miou\": 0.481,\n"}
+,{"stream_name":"stdout","time":514.348983909,"data":"  \"n\": 400,\n"}
+,{"stream_name":"stdout","time":514.348986175,"data":"  \"window_precision\": 0.613,\n"}
+,{"stream_name":"stdout","time":514.348988497,"data":"  \"window_recall\": 0.603,\n"}
+,{"stream_name":"stdout","time":514.348990794,"data":"  \"window_f1\": 0.608,\n"}
+,{"stream_name":"stdout","time":514.348993147,"data":"  \"window_pixel_iou\": 0.524,\n"}
+,{"stream_name":"stdout","time":514.348995616,"data":"  \"door_precision\": 0.66,\n"}
+,{"stream_name":"stdout","time":514.349000825,"data":"  \"door_recall\": 0.691,\n"}
+,{"stream_name":"stdout","time":514.34900332,"data":"  \"door_f1\": 0.675,\n"}
+,{"stream_name":"stdout","time":514.349005661,"data":"  \"door_pixel_iou\": 0.489,\n"}
+,{"stream_name":"stdout","time":514.349007953,"data":"  \"room_count_exact\": 0.147,\n"}
+,{"stream_name":"stdout","time":514.349011659,"data":"  \"room_count_within1\": 0.448,\n"}
+,{"stream_name":"stdout","time":514.349014147,"data":"  \"room_count_mae\": 2.033,\n"}
+,{"stream_name":"stdout","time":514.349016926,"data":"  \"room_count_mean_pred\": 9.207,\n"}
+,{"stream_name":"stdout","time":514.349019235,"data":"  \"room_count_mean_gt\": 10.77\n"}
+,{"stream_name":"stdout","time":514.349021587,"data":" }\n"}
+,{"stream_name":"stdout","time":514.349023863,"data":"}\n"}
+,{"stream_name":"stderr","time":522.931553041,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":522.931613321,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":523.244731367,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":523.244777083,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":524.174710519,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":525.256308146,"data":"[NbConvertApp] Writing 370220 bytes to __results__.html\n"}
+]

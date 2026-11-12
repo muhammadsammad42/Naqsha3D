@@ -1,0 +1,15 @@
+# environments / caches
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+# large or regenerable artefacts
+weights/
+*.pt
+scratch/
+projects/
+kaggle/build/
+kaggle/probe/out/
+# CubiCasa5K samples are CC BY-NC-SA: do not redistribute
+data/dev/
+data/samples/

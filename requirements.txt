@@ -1,0 +1,19 @@
+# inference / web app (CPU is enough)
+torch>=2.2
+torchvision>=0.17
+numpy
+opencv-python-headless
+shapely>=2.0
+scikit-image
+scipy
+pillow
+fastapi
+uvicorn
+python-multipart
+reportlab
+# optional: LLM edit agent (M4) - falls back to the rule parser without it
+transformers>=4.45
+accelerate
+# training / data (run on Kaggle, see kaggle/)
+kaggle
+six

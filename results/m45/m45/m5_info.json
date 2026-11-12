@@ -1,0 +1,31 @@
+{
+ "model": "stabilityai/sd-turbo",
+ "steps": 2,
+ "size": 512,
+ "tileable": "circular padding",
+ "prompts": {
+  "oak_parquet": "oak wood parquet floor",
+  "walnut_wood": "dark walnut wooden floor planks",
+  "white_marble": "polished white marble floor with soft grey veins",
+  "black_marble": "black marble floor with white veins",
+  "beige_tiles": "beige ceramic floor tiles with thin grout lines",
+  "grey_tiles": "grey porcelain floor tiles",
+  "blue_tiles": "blue glazed bathroom tiles",
+  "white_tiles": "white glossy square wall tiles with grout",
+  "terrazzo": "terrazzo chips floor",
+  "concrete": "smooth grey concrete floor",
+  "brick_pavers": "red brick pavers",
+  "grass": "green lawn grass",
+  "grey_carpet": "grey woollen carpet",
+  "warm_white": "warm white painted plaster wall",
+  "white": "white painted wall",
+  "cream": "cream painted plaster wall",
+  "sage_green": "sage green painted wall",
+  "sky_blue": "light sky blue painted wall",
+  "terracotta": "terracotta painted plaster wall",
+  "brick": "red exposed brick wall",
+  "floral_wallpaper": "subtle floral wallpaper pattern",
+  "grey_stone": "grey natural stone cladding"
+ },
+ "seconds": 12.294463157653809
+}

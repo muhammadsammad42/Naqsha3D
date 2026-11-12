@@ -1,0 +1,300 @@
+{"id": 0, "lang": "en", "text": "reduce bathroom 1 by 3 feet", "gold": [{"op": "resize_room", "room": "r6", "delta_m": -0.91}]}
+{"id": 1, "lang": "en", "text": "can you enlarge the dining area on the east side by 1 feet?", "gold": [{"op": "resize_room", "room": "r11", "delta_m": 0.3, "side": "east"}]}
+{"id": 2, "lang": "en", "text": "can you shrink the second bedroom (bedroom 2) on the north side by 1 feet?", "gold": [{"op": "resize_room", "room": "r4", "delta_m": -0.3, "side": "north"}]}
+{"id": 3, "lang": "en", "text": "make the lounge bigger by 2 feet on the east side", "gold": [{"op": "resize_room", "room": "r1", "delta_m": 0.61, "side": "east"}]}
+{"id": 4, "lang": "en", "text": "make the car porch smaller on the left side", "gold": [{"op": "resize_room", "room": "r9", "delta_m": -0.6, "side": "west"}]}
+{"id": 5, "lang": "en", "text": "can you shrink bedroom 3?", "gold": [{"op": "resize_room", "room": "r5", "delta_m": -0.6}]}
+{"id": 6, "lang": "en", "text": "can you enlarge the dining room on the right side by 2 feet?", "gold": [{"op": "resize_room", "room": "r11", "delta_m": 0.61, "side": "east"}]}
+{"id": 7, "lang": "en", "text": "extend the TV lounge by 1 feet on the right side", "gold": [{"op": "resize_room", "room": "r1", "delta_m": 0.3, "side": "east"}]}
+{"id": 8, "lang": "en", "text": "extend the store room by 1 feet", "gold": [{"op": "resize_room", "room": "r10", "delta_m": 0.3}]}
+{"id": 9, "lang": "en", "text": "can you enlarge the lounge by 1 feet?", "gold": [{"op": "resize_room", "room": "r1", "delta_m": 0.3}]}
+{"id": 10, "lang": "en", "text": "extend the car porch by 1 feet", "gold": [{"op": "resize_room", "room": "r9", "delta_m": 0.3}]}
+{"id": 11, "lang": "en", "text": "can you enlarge bedroom 3 on the bottom side?", "gold": [{"op": "resize_room", "room": "r5", "delta_m": 0.6, "side": "south"}]}
+{"id": 12, "lang": "en", "text": "make the second bedroom (bedroom 2) bigger by 1 feet on the north side", "gold": [{"op": "resize_room", "room": "r4", "delta_m": 0.3, "side": "north"}]}
+{"id": 13, "lang": "en", "text": "can you shrink the kitchen by 1 feet?", "gold": [{"op": "resize_room", "room": "r2", "delta_m": -0.3}]}
+{"id": 14, "lang": "en", "text": "can you enlarge bedroom 1 on the south side?", "gold": [{"op": "resize_room", "room": "r3", "delta_m": 0.6, "side": "south"}]}
+{"id": 15, "lang": "en", "text": "can you enlarge the drawing room on the west side by 1 feet?", "gold": [{"op": "resize_room", "room": "r0", "delta_m": 0.3, "side": "west"}]}
+{"id": 16, "lang": "en", "text": "extend the drawing room on the north side", "gold": [{"op": "resize_room", "room": "r0", "delta_m": 0.6, "side": "north"}]}
+{"id": 17, "lang": "en", "text": "extend bathroom 1 by 3 feet", "gold": [{"op": "resize_room", "room": "r6", "delta_m": 0.91}]}
+{"id": 18, "lang": "en", "text": "make bedroom 3 smaller by 3 feet on the east side", "gold": [{"op": "resize_room", "room": "r5", "delta_m": -0.91, "side": "east"}]}
+{"id": 19, "lang": "en", "text": "can you enlarge bedroom 3 on the right side?", "gold": [{"op": "resize_room", "room": "r5", "delta_m": 0.6, "side": "east"}]}
+{"id": 20, "lang": "en", "text": "can you shrink bathroom 1 on the left side by 2 feet?", "gold": [{"op": "resize_room", "room": "r6", "delta_m": -0.61, "side": "west"}]}
+{"id": 21, "lang": "en", "text": "extend the drawing room on the north side", "gold": [{"op": "resize_room", "room": "r0", "delta_m": 0.6, "side": "north"}]}
+{"id": 22, "lang": "en", "text": "can you enlarge bedroom 3 on the east side by 2 feet?", "gold": [{"op": "resize_room", "room": "r5", "delta_m": 0.61, "side": "east"}]}
+{"id": 23, "lang": "en", "text": "can you enlarge the TV lounge on the left side by 1 feet?", "gold": [{"op": "resize_room", "room": "r1", "delta_m": 0.3, "side": "west"}]}
+{"id": 24, "lang": "en", "text": "make the dining room bigger by 3 feet", "gold": [{"op": "resize_room", "room": "r11", "delta_m": 0.91}]}
+{"id": 25, "lang": "en", "text": "extend the dining area by 1 feet on the bottom side", "gold": [{"op": "resize_room", "room": "r11", "delta_m": 0.3, "side": "south"}]}
+{"id": 26, "lang": "en", "text": "use bedroom 2 as a servant quarter", "gold": [{"op": "set_room_type", "room": "r4", "type": "servant_quarter"}]}
+{"id": 27, "lang": "en", "text": "convert the drawing room into a bedroom", "gold": [{"op": "set_room_type", "room": "r0", "type": "bedroom"}]}
+{"id": 28, "lang": "en", "text": "turn bedroom 3 into a servant quarter", "gold": [{"op": "set_room_type", "room": "r5", "type": "servant_quarter"}]}
+{"id": 29, "lang": "en", "text": "use bedroom 2 as a store", "gold": [{"op": "set_room_type", "room": "r4", "type": "storage"}]}
+{"id": 30, "lang": "en", "text": "turn the dining area into a servant quarter", "gold": [{"op": "set_room_type", "room": "r11", "type": "servant_quarter"}]}
+{"id": 31, "lang": "en", "text": "convert bedroom 2 into a drawing room", "gold": [{"op": "set_room_type", "room": "r4", "type": "drawing"}]}
+{"id": 32, "lang": "en", "text": "use the store as a dining room", "gold": [{"op": "set_room_type", "room": "r10", "type": "dining"}]}
+{"id": 33, "lang": "en", "text": "convert bedroom 3 into a drawing room", "gold": [{"op": "set_room_type", "room": "r5", "type": "drawing"}]}
+{"id": 34, "lang": "en", "text": "turn drawing room into a bathroom", "gold": [{"op": "set_room_type", "room": "r0", "type": "bath"}]}
+{"id": 35, "lang": "en", "text": "turn the kitchen into a store", "gold": [{"op": "set_room_type", "room": "r2", "type": "storage"}]}
+{"id": 36, "lang": "en", "text": "call the TV lounge 'Kids Room'", "gold": [{"op": "rename_room", "room": "r1", "name": "Kids Room"}]}
+{"id": 37, "lang": "en", "text": "call the TV lounge 'Kids Room'", "gold": [{"op": "rename_room", "room": "r1", "name": "Kids Room"}]}
+{"id": 38, "lang": "en", "text": "rename bedroom 1 to Ammi's Room", "gold": [{"op": "rename_room", "room": "r3", "name": "Ammi's Room"}]}
+{"id": 39, "lang": "en", "text": "rename bedroom 3 to Kids Room", "gold": [{"op": "rename_room", "room": "r5", "name": "Kids Room"}]}
+{"id": 40, "lang": "en", "text": "rename drawing room to Study", "gold": [{"op": "rename_room", "room": "r0", "name": "Study"}]}
+{"id": 41, "lang": "en", "text": "place one sink in bathroom 1", "gold": [{"op": "add_furniture", "room": "r6", "category": "Sink"}]}
+{"id": 42, "lang": "en", "text": "place one chair in the dining area", "gold": [{"op": "add_furniture", "room": "r11", "category": "Chair"}]}
+{"id": 43, "lang": "en", "text": "add a study desk to bedroom 2", "gold": [{"op": "add_furniture", "room": "r4", "category": "Desk"}]}
+{"id": 44, "lang": "en", "text": "place one wardrobe in bedroom 3", "gold": [{"op": "add_furniture", "room": "r5", "category": "Wardrobe"}]}
+{"id": 45, "lang": "en", "text": "place one plant in drawing room", "gold": [{"op": "add_furniture", "room": "r0", "category": "HousePlant"}]}
+{"id": 46, "lang": "en", "text": "put a chair in the dining room", "gold": [{"op": "add_furniture", "room": "r11", "category": "Chair"}]}
+{"id": 47, "lang": "en", "text": "add a plant to the lounge", "gold": [{"op": "add_furniture", "room": "r1", "category": "HousePlant"}]}
+{"id": 48, "lang": "en", "text": "put a chair in the dining area", "gold": [{"op": "add_furniture", "room": "r11", "category": "Chair"}]}
+{"id": 49, "lang": "en", "text": "place one wardrobe in bedroom 1", "gold": [{"op": "add_furniture", "room": "r3", "category": "Wardrobe"}]}
+{"id": 50, "lang": "en", "text": "place one sink in bathroom 1", "gold": [{"op": "add_furniture", "room": "r6", "category": "Sink"}]}
+{"id": 51, "lang": "en", "text": "delete the wardrobe in bedroom 1", "gold": [{"op": "remove_furniture", "room": "r3", "category": "Wardrobe"}]}
+{"id": 52, "lang": "en", "text": "remove the chair from the dining area", "gold": [{"op": "remove_furniture", "room": "r11", "category": "Chair"}]}
+{"id": 53, "lang": "en", "text": "remove the wardrobe from bedroom 1", "gold": [{"op": "remove_furniture", "room": "r3", "category": "Wardrobe"}]}
+{"id": 54, "lang": "en", "text": "delete the dressing table in the second bedroom (bedroom 2)", "gold": [{"op": "remove_furniture", "room": "r4", "category": "Dresser"}]}
+{"id": 55, "lang": "en", "text": "delete the chair in bedroom 3", "gold": [{"op": "remove_furniture", "room": "r5", "category": "Chair"}]}
+{"id": 56, "lang": "en", "text": "remove all furniture from the second bedroom (bedroom 2)", "gold": [{"op": "remove_furniture", "room": "r4"}]}
+{"id": 57, "lang": "en", "text": "delete the chair in the dining area", "gold": [{"op": "remove_furniture", "room": "r11", "category": "Chair"}]}
+{"id": 58, "lang": "en", "text": "delete the chair in the dining room", "gold": [{"op": "remove_furniture", "room": "r11", "category": "Chair"}]}
+{"id": 59, "lang": "en", "text": "move the sofa in the TV lounge to the east", "gold": [{"op": "move_furniture", "room": "r1", "category": "Sofa", "direction": "east"}]}
+{"id": 60, "lang": "en", "text": "move the bed in bedroom 2 to the top by 1 feet", "gold": [{"op": "move_furniture", "room": "r4", "category": "Bed", "direction": "north", "distance_m": 0.3}]}
+{"id": 61, "lang": "en", "text": "move the bed in bedroom 3 to the left", "gold": [{"op": "move_furniture", "room": "r5", "category": "Bed", "direction": "west"}]}
+{"id": 62, "lang": "en", "text": "move the bed in bedroom 1 to the bottom by 1 feet", "gold": [{"op": "move_furniture", "room": "r3", "category": "Bed", "direction": "south", "distance_m": 0.3}]}
+{"id": 63, "lang": "en", "text": "move the dining table in the dining area to the south by 2 feet", "gold": [{"op": "move_furniture", "room": "r11", "category": "DiningTable", "direction": "south", "distance_m": 0.61}]}
+{"id": 64, "lang": "en", "text": "move the TV stand in the lounge to the south", "gold": [{"op": "move_furniture", "room": "r1", "category": "TVStand", "direction": "south"}]}
+{"id": 65, "lang": "en", "text": "move the bed in bedroom 3 to the right by 1 feet", "gold": [{"op": "move_furniture", "room": "r5", "category": "Bed", "direction": "east", "distance_m": 0.3}]}
+{"id": 66, "lang": "en", "text": "move the TV stand in the TV lounge to the north by 2 feet", "gold": [{"op": "move_furniture", "room": "r1", "category": "TVStand", "direction": "north", "distance_m": 0.61}]}
+{"id": 67, "lang": "en", "text": "rotate the sofa in the drawing room by 180 degrees", "gold": [{"op": "rotate_furniture", "room": "r0", "category": "Sofa", "degrees": 180}]}
+{"id": 68, "lang": "en", "text": "rotate the sofa in the TV lounge by 90 degrees", "gold": [{"op": "rotate_furniture", "room": "r1", "category": "Sofa", "degrees": 90}]}
+{"id": 69, "lang": "en", "text": "rotate the sofa in drawing room by 90 degrees", "gold": [{"op": "rotate_furniture", "room": "r0", "category": "Sofa", "degrees": 90}]}
+{"id": 70, "lang": "en", "text": "rotate the dining table in the dining room", "gold": [{"op": "rotate_furniture", "room": "r11", "category": "DiningTable"}]}
+{"id": 71, "lang": "en", "text": "rotate the sofa in the lounge by 180 degrees", "gold": [{"op": "rotate_furniture", "room": "r1", "category": "Sofa", "degrees": 180}]}
+{"id": 72, "lang": "en", "text": "rearrange the furniture in drawing room", "gold": [{"op": "refurnish_room", "room": "r0"}]}
+{"id": 73, "lang": "en", "text": "rearrange the furniture in the lounge", "gold": [{"op": "refurnish_room", "room": "r1"}]}
+{"id": 74, "lang": "en", "text": "give bedroom 1 a new furniture layout", "gold": [{"op": "refurnish_room", "room": "r3"}]}
+{"id": 75, "lang": "en", "text": "give the TV lounge a new furniture layout", "gold": [{"op": "refurnish_room", "room": "r1"}]}
+{"id": 76, "lang": "en", "text": "give the TV lounge a new furniture layout", "gold": [{"op": "refurnish_room", "room": "r1"}]}
+{"id": 77, "lang": "en", "text": "paint the walls of bedroom 1 sage green", "gold": [{"op": "set_material", "room": "r3", "surface": "wall", "material": "sage_green"}]}
+{"id": 78, "lang": "en", "text": "change the floor of the TV lounge to white marble", "gold": [{"op": "set_material", "room": "r1", "surface": "floor", "material": "white_marble"}]}
+{"id": 79, "lang": "en", "text": "paint the walls of kitchen cream", "gold": [{"op": "set_material", "room": "r2", "surface": "wall", "material": "cream"}]}
+{"id": 80, "lang": "en", "text": "paint the walls of the TV lounge sky blue", "gold": [{"op": "set_material", "room": "r1", "surface": "wall", "material": "sky_blue"}]}
+{"id": 81, "lang": "en", "text": "change the floor of the lounge to grey tiles", "gold": [{"op": "set_material", "room": "r1", "surface": "floor", "material": "grey_tiles"}]}
+{"id": 82, "lang": "en", "text": "change the floor of bedroom 1 to white marble", "gold": [{"op": "set_material", "room": "r3", "surface": "floor", "material": "white_marble"}]}
+{"id": 83, "lang": "en", "text": "change the floor of all rooms to grey carpet", "gold": [{"op": "set_material", "room": "all", "surface": "floor", "material": "grey_carpet"}]}
+{"id": 84, "lang": "en", "text": "paint the walls of kitchen cream", "gold": [{"op": "set_material", "room": "r2", "surface": "wall", "material": "cream"}]}
+{"id": 85, "lang": "en", "text": "paint the walls of the kitchen sky blue", "gold": [{"op": "set_material", "room": "r2", "surface": "wall", "material": "sky_blue"}]}
+{"id": 86, "lang": "en", "text": "change the floor of bedroom 1 to terrazzo", "gold": [{"op": "set_material", "room": "r3", "surface": "floor", "material": "terrazzo"}]}
+{"id": 87, "lang": "en", "text": "add a window on the west wall of the second bedroom (bedroom 2)", "gold": [{"op": "add_opening", "room": "r4", "kind": "window", "side": "west"}]}
+{"id": 88, "lang": "en", "text": "add a door on the left wall of bedroom 3", "gold": [{"op": "add_opening", "room": "r5", "kind": "door", "side": "west"}]}
+{"id": 89, "lang": "en", "text": "add a door on the top wall of kitchen", "gold": [{"op": "add_opening", "room": "r2", "kind": "door", "side": "north"}]}
+{"id": 90, "lang": "en", "text": "add a door on the top wall of the kitchen", "gold": [{"op": "add_opening", "room": "r2", "kind": "door", "side": "north"}]}
+{"id": 91, "lang": "en", "text": "add a door on the right wall of the TV lounge", "gold": [{"op": "add_opening", "room": "r1", "kind": "door", "side": "east"}]}
+{"id": 92, "lang": "en", "text": "add a door on the left wall of bedroom 1", "gold": [{"op": "add_opening", "room": "r3", "kind": "door", "side": "west"}]}
+{"id": 93, "lang": "en", "text": "remove the window of drawing room", "gold": [{"op": "remove_opening", "room": "r0", "kind": "window"}]}
+{"id": 94, "lang": "en", "text": "remove the window of bedroom 1", "gold": [{"op": "remove_opening", "room": "r3", "kind": "window"}]}
+{"id": 95, "lang": "en", "text": "remove the window of kitchen", "gold": [{"op": "remove_opening", "room": "r2", "kind": "window"}]}
+{"id": 96, "lang": "en", "text": "remove the door of the kitchen", "gold": [{"op": "remove_opening", "room": "r2", "kind": "door"}]}
+{"id": 97, "lang": "en", "text": "set the ceiling height to 12 feet", "gold": [{"op": "set_wall_height", "height_m": 3.66}]}
+{"id": 98, "lang": "en", "text": "set the ceiling height to 12 feet", "gold": [{"op": "set_wall_height", "height_m": 3.66}]}
+{"id": 99, "lang": "en", "text": "set the ceiling height to 10 feet", "gold": [{"op": "set_wall_height", "height_m": 3.05}]}
+{"id": 100, "lang": "ru", "text": "bathroom 1 ko bara kar do", "gold": [{"op": "resize_room", "room": "r6", "delta_m": 0.6}]}
+{"id": 101, "lang": "ru", "text": "bedroom 1 bayen side se barhao", "gold": [{"op": "resize_room", "room": "r3", "delta_m": 0.6, "side": "west"}]}
+{"id": 102, "lang": "ru", "text": "drawing room dayen side se teen feet barhao", "gold": [{"op": "resize_room", "room": "r0", "delta_m": 0.91, "side": "east"}]}
+{"id": 103, "lang": "ru", "text": "bedroom 1 barhao", "gold": [{"op": "resize_room", "room": "r3", "delta_m": 0.6}]}
+{"id": 104, "lang": "ru", "text": "drawing room ko bara kar do", "gold": [{"op": "resize_room", "room": "r0", "delta_m": 0.6}]}
+{"id": 105, "lang": "ru", "text": "store ko south side se ek feet bara kar do", "gold": [{"op": "resize_room", "room": "r10", "delta_m": 0.3, "side": "south"}]}
+{"id": 106, "lang": "ru", "text": "bedroom 3 ko upar wali side se teen feet bara kar do", "gold": [{"op": "resize_room", "room": "r5", "delta_m": 0.91, "side": "north"}]}
+{"id": 107, "lang": "ru", "text": "bedroom 3 do feet barhao", "gold": [{"op": "resize_room", "room": "r5", "delta_m": 0.61}]}
+{"id": 108, "lang": "ru", "text": "bedroom 2 ko upar wali side se teen feet bara kar do", "gold": [{"op": "resize_room", "room": "r4", "delta_m": 0.91, "side": "north"}]}
+{"id": 109, "lang": "ru", "text": "bedroom 2 kam karo", "gold": [{"op": "resize_room", "room": "r4", "delta_m": -0.6}]}
+{"id": 110, "lang": "ru", "text": "drawing room ko neeche wali side se teen feet chhota kar do", "gold": [{"op": "resize_room", "room": "r0", "delta_m": -0.91, "side": "south"}]}
+{"id": 111, "lang": "ru", "text": "TV lounge south side se ek feet barhao", "gold": [{"op": "resize_room", "room": "r1", "delta_m": 0.3, "side": "south"}]}
+{"id": 112, "lang": "ru", "text": "car porch teen feet kam karo", "gold": [{"op": "resize_room", "room": "r9", "delta_m": -0.91}]}
+{"id": 113, "lang": "ru", "text": "bedroom 1 upar wali side se do feet barhao", "gold": [{"op": "resize_room", "room": "r3", "delta_m": 0.61, "side": "north"}]}
+{"id": 114, "lang": "ru", "text": "store bayen side se ek feet barhao", "gold": [{"op": "resize_room", "room": "r10", "delta_m": 0.3, "side": "west"}]}
+{"id": 115, "lang": "ru", "text": "bedroom 2 ko east side se bara kar do", "gold": [{"op": "resize_room", "room": "r4", "delta_m": 0.6, "side": "east"}]}
+{"id": 116, "lang": "ru", "text": "bedroom 1 bayen side se barhao", "gold": [{"op": "resize_room", "room": "r3", "delta_m": 0.6, "side": "west"}]}
+{"id": 117, "lang": "ru", "text": "bedroom 2 ko do feet bara kar do", "gold": [{"op": "resize_room", "room": "r4", "delta_m": 0.61}]}
+{"id": 118, "lang": "ru", "text": "lounge do feet barhao", "gold": [{"op": "resize_room", "room": "r1", "delta_m": 0.61}]}
+{"id": 119, "lang": "ru", "text": "store ko dayen side se bara kar do", "gold": [{"op": "resize_room", "room": "r10", "delta_m": 0.6, "side": "east"}]}
+{"id": 120, "lang": "ru", "text": "washroom 1 east side se ek feet barhao", "gold": [{"op": "resize_room", "room": "r6", "delta_m": 0.3, "side": "east"}]}
+{"id": 121, "lang": "ru", "text": "store ek feet kam karo", "gold": [{"op": "resize_room", "room": "r10", "delta_m": -0.3}]}
+{"id": 122, "lang": "ru", "text": "bedroom 3 bayen side se ek feet barhao", "gold": [{"op": "resize_room", "room": "r5", "delta_m": 0.3, "side": "west"}]}
+{"id": 123, "lang": "ru", "text": "dining barhao", "gold": [{"op": "resize_room", "room": "r11", "delta_m": 0.6}]}
+{"id": 124, "lang": "ru", "text": "car porch north side se barhao", "gold": [{"op": "resize_room", "room": "r9", "delta_m": 0.6, "side": "north"}]}
+{"id": 125, "lang": "ru", "text": "bedroom 2 ko bara kar do", "gold": [{"op": "resize_room", "room": "r4", "delta_m": 0.6}]}
+{"id": 126, "lang": "ru", "text": "bedroom 2 ko servant quarter bana do", "gold": [{"op": "set_room_type", "room": "r4", "type": "servant_quarter"}]}
+{"id": 127, "lang": "ru", "text": "bedroom 2 ko store bana do", "gold": [{"op": "set_room_type", "room": "r4", "type": "storage"}]}
+{"id": 128, "lang": "ru", "text": "bedroom 2 ko washroom mein convert karo", "gold": [{"op": "set_room_type", "room": "r4", "type": "bath"}]}
+{"id": 129, "lang": "ru", "text": "dining ko washroom bana do", "gold": [{"op": "set_room_type", "room": "r11", "type": "bath"}]}
+{"id": 130, "lang": "ru", "text": "bedroom 1 ko store bana do", "gold": [{"op": "set_room_type", "room": "r3", "type": "storage"}]}
+{"id": 131, "lang": "ru", "text": "dining ko store mein convert karo", "gold": [{"op": "set_room_type", "room": "r11", "type": "storage"}]}
+{"id": 132, "lang": "ru", "text": "dining ko store bana do", "gold": [{"op": "set_room_type", "room": "r11", "type": "storage"}]}
+{"id": 133, "lang": "ru", "text": "bedroom 2 ko drawing room bana do", "gold": [{"op": "set_room_type", "room": "r4", "type": "drawing"}]}
+{"id": 134, "lang": "ru", "text": "bedroom 3 ko washroom mein convert karo", "gold": [{"op": "set_room_type", "room": "r5", "type": "bath"}]}
+{"id": 135, "lang": "ru", "text": "dining ko bedroom bana do", "gold": [{"op": "set_room_type", "room": "r11", "type": "bedroom"}]}
+{"id": 136, "lang": "ru", "text": "bedroom 3 ka naam Master Bedroom rakh do", "gold": [{"op": "rename_room", "room": "r5", "name": "Master Bedroom"}]}
+{"id": 137, "lang": "ru", "text": "bedroom 3 ka naam Guest Room rakh do", "gold": [{"op": "rename_room", "room": "r5", "name": "Guest Room"}]}
+{"id": 138, "lang": "ru", "text": "bedroom 2 ka naam Ammi's Room rakh do", "gold": [{"op": "rename_room", "room": "r4", "name": "Ammi's Room"}]}
+{"id": 139, "lang": "ru", "text": "drawing room ka naam Guest Room rakh do", "gold": [{"op": "rename_room", "room": "r0", "name": "Guest Room"}]}
+{"id": 140, "lang": "ru", "text": "lounge ka naam Kids Room rakh do", "gold": [{"op": "rename_room", "room": "r1", "name": "Kids Room"}]}
+{"id": 141, "lang": "ru", "text": "drawing room mein aik plant laga do", "gold": [{"op": "add_furniture", "room": "r0", "category": "HousePlant"}]}
+{"id": 142, "lang": "ru", "text": "bedroom 3 mein aik almari laga do", "gold": [{"op": "add_furniture", "room": "r5", "category": "Wardrobe"}]}
+{"id": 143, "lang": "ru", "text": "lounge mein sofa rakh do", "gold": [{"op": "add_furniture", "room": "r1", "category": "Sofa"}]}
+{"id": 144, "lang": "ru", "text": "kitchen mein fridge rakh do", "gold": [{"op": "add_furniture", "room": "r2", "category": "Fridge"}]}
+{"id": 145, "lang": "ru", "text": "kitchen mein fridge rakh do", "gold": [{"op": "add_furniture", "room": "r2", "category": "Fridge"}]}
+{"id": 146, "lang": "ru", "text": "bedroom 1 mein almari rakh do", "gold": [{"op": "add_furniture", "room": "r3", "category": "Wardrobe"}]}
+{"id": 147, "lang": "ru", "text": "bathroom 1 mein sink rakh do", "gold": [{"op": "add_furniture", "room": "r6", "category": "Sink"}]}
+{"id": 148, "lang": "ru", "text": "bedroom 1 mein aik almari laga do", "gold": [{"op": "add_furniture", "room": "r3", "category": "Wardrobe"}]}
+{"id": 149, "lang": "ru", "text": "bedroom 3 mein aik almari laga do", "gold": [{"op": "add_furniture", "room": "r5", "category": "Wardrobe"}]}
+{"id": 150, "lang": "ru", "text": "bedroom 3 mein aik almari laga do", "gold": [{"op": "add_furniture", "room": "r5", "category": "Wardrobe"}]}
+{"id": 151, "lang": "ru", "text": "drawing room se sofa hata do", "gold": [{"op": "remove_furniture", "room": "r0", "category": "Sofa"}]}
+{"id": 152, "lang": "ru", "text": "bedroom 1 ko khali kar do", "gold": [{"op": "remove_furniture", "room": "r3"}]}
+{"id": 153, "lang": "ru", "text": "bedroom 3 se study table hata do", "gold": [{"op": "remove_furniture", "room": "r5", "category": "Desk"}]}
+{"id": 154, "lang": "ru", "text": "TV lounge se center table hata do", "gold": [{"op": "remove_furniture", "room": "r1", "category": "CoffeeTable"}]}
+{"id": 155, "lang": "ru", "text": "bedroom 1 se almari hata do", "gold": [{"op": "remove_furniture", "room": "r3", "category": "Wardrobe"}]}
+{"id": 156, "lang": "ru", "text": "bedroom 3 se kursi hata do", "gold": [{"op": "remove_furniture", "room": "r5", "category": "Chair"}]}
+{"id": 157, "lang": "ru", "text": "bedroom 2 se dressing table hata do", "gold": [{"op": "remove_furniture", "room": "r4", "category": "Dresser"}]}
+{"id": 158, "lang": "ru", "text": "bedroom 1 se almari hata do", "gold": [{"op": "remove_furniture", "room": "r3", "category": "Wardrobe"}]}
+{"id": 159, "lang": "ru", "text": "drawing room mein sofa ko west taraf khiska do", "gold": [{"op": "move_furniture", "room": "r0", "category": "Sofa", "direction": "west"}]}
+{"id": 160, "lang": "ru", "text": "bedroom 1 mein bed ko bayen taraf ek feet khiska do", "gold": [{"op": "move_furniture", "room": "r3", "category": "Bed", "direction": "west", "distance_m": 0.3}]}
+{"id": 161, "lang": "ru", "text": "bedroom 3 mein bed ko upar wali taraf ek feet khiska do", "gold": [{"op": "move_furniture", "room": "r5", "category": "Bed", "direction": "north", "distance_m": 0.3}]}
+{"id": 162, "lang": "ru", "text": "dining mein dining table ko north taraf khiska do", "gold": [{"op": "move_furniture", "room": "r11", "category": "DiningTable", "direction": "north"}]}
+{"id": 163, "lang": "ru", "text": "lounge mein TV unit ko upar wali taraf ek feet khiska do", "gold": [{"op": "move_furniture", "room": "r1", "category": "TVStand", "direction": "north", "distance_m": 0.3}]}
+{"id": 164, "lang": "ru", "text": "bedroom 1 mein bed ko west taraf ek feet khiska do", "gold": [{"op": "move_furniture", "room": "r3", "category": "Bed", "direction": "west", "distance_m": 0.3}]}
+{"id": 165, "lang": "ru", "text": "dining mein dining table ko north taraf ek feet khiska do", "gold": [{"op": "move_furniture", "room": "r11", "category": "DiningTable", "direction": "north", "distance_m": 0.3}]}
+{"id": 166, "lang": "ru", "text": "bedroom 1 mein bed ko west taraf ek feet khiska do", "gold": [{"op": "move_furniture", "room": "r3", "category": "Bed", "direction": "west", "distance_m": 0.3}]}
+{"id": 167, "lang": "ru", "text": "bedroom 2 ka bed ghuma do", "gold": [{"op": "rotate_furniture", "room": "r4", "category": "Bed"}]}
+{"id": 168, "lang": "ru", "text": "dining ka dining table ghuma do", "gold": [{"op": "rotate_furniture", "room": "r11", "category": "DiningTable"}]}
+{"id": 169, "lang": "ru", "text": "bedroom 2 ka bed ghuma do", "gold": [{"op": "rotate_furniture", "room": "r4", "category": "Bed"}]}
+{"id": 170, "lang": "ru", "text": "bedroom 2 ka bed 180 degree ghuma do", "gold": [{"op": "rotate_furniture", "room": "r4", "category": "Bed", "degrees": 180}]}
+{"id": 171, "lang": "ru", "text": "dining ka dining table 180 degree ghuma do", "gold": [{"op": "rotate_furniture", "room": "r11", "category": "DiningTable", "degrees": 180}]}
+{"id": 172, "lang": "ru", "text": "TV lounge ka furniture naye tareeqe se set karo", "gold": [{"op": "refurnish_room", "room": "r1"}]}
+{"id": 173, "lang": "ru", "text": "drawing room ka furniture naye tareeqe se set karo", "gold": [{"op": "refurnish_room", "room": "r0"}]}
+{"id": 174, "lang": "ru", "text": "bedroom 3 ka furniture naye tareeqe se set karo", "gold": [{"op": "refurnish_room", "room": "r5"}]}
+{"id": 175, "lang": "ru", "text": "bedroom 2 ka furniture naye tareeqe se set karo", "gold": [{"op": "refurnish_room", "room": "r4"}]}
+{"id": 176, "lang": "ru", "text": "bedroom 3 ka furniture naye tareeqe se set karo", "gold": [{"op": "refurnish_room", "room": "r5"}]}
+{"id": 177, "lang": "ru", "text": "bedroom 1 ka farsh chips kar do", "gold": [{"op": "set_material", "room": "r3", "surface": "floor", "material": "terrazzo"}]}
+{"id": 178, "lang": "ru", "text": "drawing room ka farsh chips kar do", "gold": [{"op": "set_material", "room": "r0", "surface": "floor", "material": "terrazzo"}]}
+{"id": 179, "lang": "ru", "text": "kitchen ki deewaron ka rang light blue kar do", "gold": [{"op": "set_material", "room": "r2", "surface": "wall", "material": "sky_blue"}]}
+{"id": 180, "lang": "ru", "text": "saare ghar ka farsh grey tiles kar do", "gold": [{"op": "set_material", "room": "all", "surface": "floor", "material": "grey_tiles"}]}
+{"id": 181, "lang": "ru", "text": "saare ghar ki deewaron ka rang light blue kar do", "gold": [{"op": "set_material", "room": "all", "surface": "wall", "material": "sky_blue"}]}
+{"id": 182, "lang": "ru", "text": "bedroom 1 ka farsh wooden kar do", "gold": [{"op": "set_material", "room": "r3", "surface": "floor", "material": "oak_parquet"}]}
+{"id": 183, "lang": "ru", "text": "bedroom 1 ki deewaron ka rang green kar do", "gold": [{"op": "set_material", "room": "r3", "surface": "wall", "material": "sage_green"}]}
+{"id": 184, "lang": "ru", "text": "bedroom 1 ki deewaron ka rang light blue kar do", "gold": [{"op": "set_material", "room": "r3", "surface": "wall", "material": "sky_blue"}]}
+{"id": 185, "lang": "ru", "text": "drawing room ki deewaron ka rang light blue kar do", "gold": [{"op": "set_material", "room": "r0", "surface": "wall", "material": "sky_blue"}]}
+{"id": 186, "lang": "ru", "text": "drawing room ka farsh grey tiles kar do", "gold": [{"op": "set_material", "room": "r0", "surface": "floor", "material": "grey_tiles"}]}
+{"id": 187, "lang": "ru", "text": "drawing room ki dayen deewar mein darwaza bana do", "gold": [{"op": "add_opening", "room": "r0", "kind": "door", "side": "east"}]}
+{"id": 188, "lang": "ru", "text": "bedroom 3 ki east deewar mein darwaza bana do", "gold": [{"op": "add_opening", "room": "r5", "kind": "door", "side": "east"}]}
+{"id": 189, "lang": "ru", "text": "bedroom 1 ki bayen deewar mein darwaza bana do", "gold": [{"op": "add_opening", "room": "r3", "kind": "door", "side": "west"}]}
+{"id": 190, "lang": "ru", "text": "bedroom 3 ki south deewar mein darwaza bana do", "gold": [{"op": "add_opening", "room": "r5", "kind": "door", "side": "south"}]}
+{"id": 191, "lang": "ru", "text": "lounge ki bayen deewar mein darwaza bana do", "gold": [{"op": "add_opening", "room": "r1", "kind": "door", "side": "west"}]}
+{"id": 192, "lang": "ru", "text": "bedroom 3 ki neeche wali deewar mein khirki bana do", "gold": [{"op": "add_opening", "room": "r5", "kind": "window", "side": "south"}]}
+{"id": 193, "lang": "ru", "text": "drawing room ki darwaza band kar do", "gold": [{"op": "remove_opening", "room": "r0", "kind": "door"}]}
+{"id": 194, "lang": "ru", "text": "kitchen ki khirki band kar do", "gold": [{"op": "remove_opening", "room": "r2", "kind": "window"}]}
+{"id": 195, "lang": "ru", "text": "bedroom 1 ki darwaza band kar do", "gold": [{"op": "remove_opening", "room": "r3", "kind": "door"}]}
+{"id": 196, "lang": "ru", "text": "lounge ki khirki band kar do", "gold": [{"op": "remove_opening", "room": "r1", "kind": "window"}]}
+{"id": 197, "lang": "ru", "text": "chhat ki unchai 10 feet kar do", "gold": [{"op": "set_wall_height", "height_m": 3.05}]}
+{"id": 198, "lang": "ru", "text": "chhat ki unchai 10 feet kar do", "gold": [{"op": "set_wall_height", "height_m": 3.05}]}
+{"id": 199, "lang": "ru", "text": "chhat ki unchai 10 feet kar do", "gold": [{"op": "set_wall_height", "height_m": 3.05}]}
+{"id": 200, "lang": "ur", "text": "بیڈروم 3 شمال طرف سے تین فٹ کم کر دیں", "gold": [{"op": "resize_room", "room": "r5", "delta_m": -0.91, "side": "north"}]}
+{"id": 201, "lang": "ur", "text": "ڈائننگ کو ایک فٹ چھوٹا کر دیں", "gold": [{"op": "resize_room", "room": "r11", "delta_m": -0.3}]}
+{"id": 202, "lang": "ur", "text": "باورچی خانہ مشرق طرف سے تین فٹ کم کر دیں", "gold": [{"op": "resize_room", "room": "r2", "delta_m": -0.91, "side": "east"}]}
+{"id": 203, "lang": "ur", "text": "ڈرائنگ روم تین فٹ بڑھا دیں", "gold": [{"op": "resize_room", "room": "r0", "delta_m": 0.91}]}
+{"id": 204, "lang": "ur", "text": "ٹی وی لاؤنج شمال طرف سے تین فٹ بڑھا دیں", "gold": [{"op": "resize_room", "room": "r1", "delta_m": 0.91, "side": "north"}]}
+{"id": 205, "lang": "ur", "text": "اسٹور کو دائیں طرف سے تین فٹ بڑا کر دیں", "gold": [{"op": "resize_room", "room": "r10", "delta_m": 0.91, "side": "east"}]}
+{"id": 206, "lang": "ur", "text": "بیڈروم 1 کو شمال طرف سے ایک فٹ بڑا کر دیں", "gold": [{"op": "resize_room", "room": "r3", "delta_m": 0.3, "side": "north"}]}
+{"id": 207, "lang": "ur", "text": "ڈائننگ کو مشرق طرف سے تین فٹ بڑا کر دیں", "gold": [{"op": "resize_room", "room": "r11", "delta_m": 0.91, "side": "east"}]}
+{"id": 208, "lang": "ur", "text": "ٹی وی لاؤنج کو دو فٹ بڑا کر دیں", "gold": [{"op": "resize_room", "room": "r1", "delta_m": 0.61}]}
+{"id": 209, "lang": "ur", "text": "اسٹور کو بڑا کر دیں", "gold": [{"op": "resize_room", "room": "r10", "delta_m": 0.6}]}
+{"id": 210, "lang": "ur", "text": "ڈائننگ کو دو فٹ بڑا کر دیں", "gold": [{"op": "resize_room", "room": "r11", "delta_m": 0.61}]}
+{"id": 211, "lang": "ur", "text": "ڈائننگ شمال طرف سے دو فٹ کم کر دیں", "gold": [{"op": "resize_room", "room": "r11", "delta_m": -0.61, "side": "north"}]}
+{"id": 212, "lang": "ur", "text": "پورچ کو چھوٹا کر دیں", "gold": [{"op": "resize_room", "room": "r9", "delta_m": -0.6}]}
+{"id": 213, "lang": "ur", "text": "بیڈروم 3 ایک فٹ کم کر دیں", "gold": [{"op": "resize_room", "room": "r5", "delta_m": -0.3}]}
+{"id": 214, "lang": "ur", "text": "بیڈروم 3 ایک فٹ بڑھا دیں", "gold": [{"op": "resize_room", "room": "r5", "delta_m": 0.3}]}
+{"id": 215, "lang": "ur", "text": "بیڈروم 1 بائیں طرف سے دو فٹ کم کر دیں", "gold": [{"op": "resize_room", "room": "r3", "delta_m": -0.61, "side": "west"}]}
+{"id": 216, "lang": "ur", "text": "باتھ روم 1 کو دو فٹ چھوٹا کر دیں", "gold": [{"op": "resize_room", "room": "r6", "delta_m": -0.61}]}
+{"id": 217, "lang": "ur", "text": "ڈائننگ کو مغرب طرف سے ایک فٹ بڑا کر دیں", "gold": [{"op": "resize_room", "room": "r11", "delta_m": 0.3, "side": "west"}]}
+{"id": 218, "lang": "ur", "text": "لاؤنج نیچے والی طرف سے تین فٹ کم کر دیں", "gold": [{"op": "resize_room", "room": "r1", "delta_m": -0.91, "side": "south"}]}
+{"id": 219, "lang": "ur", "text": "ڈائننگ بڑھا دیں", "gold": [{"op": "resize_room", "room": "r11", "delta_m": 0.6}]}
+{"id": 220, "lang": "ur", "text": "بیڈروم 1 کو تین فٹ چھوٹا کر دیں", "gold": [{"op": "resize_room", "room": "r3", "delta_m": -0.91}]}
+{"id": 221, "lang": "ur", "text": "بیڈروم 2 دو فٹ بڑھا دیں", "gold": [{"op": "resize_room", "room": "r4", "delta_m": 0.61}]}
+{"id": 222, "lang": "ur", "text": "ڈرائنگ روم کو بڑا کر دیں", "gold": [{"op": "resize_room", "room": "r0", "delta_m": 0.6}]}
+{"id": 223, "lang": "ur", "text": "لاؤنج کو ایک فٹ چھوٹا کر دیں", "gold": [{"op": "resize_room", "room": "r1", "delta_m": -0.3}]}
+{"id": 224, "lang": "ur", "text": "کار پورچ کو تین فٹ چھوٹا کر دیں", "gold": [{"op": "resize_room", "room": "r9", "delta_m": -0.91}]}
+{"id": 225, "lang": "ur", "text": "باتھ روم 1 جنوب طرف سے بڑھا دیں", "gold": [{"op": "resize_room", "room": "r6", "delta_m": 0.6, "side": "south"}]}
+{"id": 226, "lang": "ur", "text": "ڈرائنگ روم کو کچن بنا دیں", "gold": [{"op": "set_room_type", "room": "r0", "type": "kitchen"}]}
+{"id": 227, "lang": "ur", "text": "بیڈروم 2 کو اسٹور میں تبدیل کریں", "gold": [{"op": "set_room_type", "room": "r4", "type": "storage"}]}
+{"id": 228, "lang": "ur", "text": "ڈرائنگ روم کو کچن بنا دیں", "gold": [{"op": "set_room_type", "room": "r0", "type": "kitchen"}]}
+{"id": 229, "lang": "ur", "text": "اسٹور کو کچن بنا دیں", "gold": [{"op": "set_room_type", "room": "r10", "type": "kitchen"}]}
+{"id": 230, "lang": "ur", "text": "اسٹور کو سرونٹ کوارٹر میں تبدیل کریں", "gold": [{"op": "set_room_type", "room": "r10", "type": "servant_quarter"}]}
+{"id": 231, "lang": "ur", "text": "بیڈروم 2 کو ڈرائنگ روم بنا دیں", "gold": [{"op": "set_room_type", "room": "r4", "type": "drawing"}]}
+{"id": 232, "lang": "ur", "text": "بیڈروم 2 کو کچن میں تبدیل کریں", "gold": [{"op": "set_room_type", "room": "r4", "type": "kitchen"}]}
+{"id": 233, "lang": "ur", "text": "ڈرائنگ روم کو ڈائننگ روم بنا دیں", "gold": [{"op": "set_room_type", "room": "r0", "type": "dining"}]}
+{"id": 234, "lang": "ur", "text": "بیڈروم 1 کو سرونٹ کوارٹر بنا دیں", "gold": [{"op": "set_room_type", "room": "r3", "type": "servant_quarter"}]}
+{"id": 235, "lang": "ur", "text": "باورچی خانہ کو سرونٹ کوارٹر میں تبدیل کریں", "gold": [{"op": "set_room_type", "room": "r2", "type": "servant_quarter"}]}
+{"id": 236, "lang": "ur", "text": "ڈرائنگ روم کا نام Guest Room رکھ دیں", "gold": [{"op": "rename_room", "room": "r0", "name": "Guest Room"}]}
+{"id": 237, "lang": "ur", "text": "بیڈروم 2 کا نام Study رکھ دیں", "gold": [{"op": "rename_room", "room": "r4", "name": "Study"}]}
+{"id": 238, "lang": "ur", "text": "ڈرائنگ روم کا نام Kids Room رکھ دیں", "gold": [{"op": "rename_room", "room": "r0", "name": "Kids Room"}]}
+{"id": 239, "lang": "ur", "text": "بیڈروم 2 کا نام Ammi's Room رکھ دیں", "gold": [{"op": "rename_room", "room": "r4", "name": "Ammi's Room"}]}
+{"id": 240, "lang": "ur", "text": "لاؤنج کا نام Study رکھ دیں", "gold": [{"op": "rename_room", "room": "r1", "name": "Study"}]}
+{"id": 241, "lang": "ur", "text": "بیڈروم 2 میں ایک اسٹڈی ٹیبل لگا دیں", "gold": [{"op": "add_furniture", "room": "r4", "category": "Desk"}]}
+{"id": 242, "lang": "ur", "text": "ڈرائنگ روم میں پودا رکھ دیں", "gold": [{"op": "add_furniture", "room": "r0", "category": "HousePlant"}]}
+{"id": 243, "lang": "ur", "text": "ڈائننگ میں کرسی رکھ دیں", "gold": [{"op": "add_furniture", "room": "r11", "category": "Chair"}]}
+{"id": 244, "lang": "ur", "text": "بیڈروم 3 میں ایک الماری لگا دیں", "gold": [{"op": "add_furniture", "room": "r5", "category": "Wardrobe"}]}
+{"id": 245, "lang": "ur", "text": "ڈرائنگ روم میں ایک پودا لگا دیں", "gold": [{"op": "add_furniture", "room": "r0", "category": "HousePlant"}]}
+{"id": 246, "lang": "ur", "text": "بیڈروم 3 میں الماری رکھ دیں", "gold": [{"op": "add_furniture", "room": "r5", "category": "Wardrobe"}]}
+{"id": 247, "lang": "ur", "text": "ٹی وی لاؤنج میں ایک صوفہ لگا دیں", "gold": [{"op": "add_furniture", "room": "r1", "category": "Sofa"}]}
+{"id": 248, "lang": "ur", "text": "ڈائننگ میں ایک کرسی لگا دیں", "gold": [{"op": "add_furniture", "room": "r11", "category": "Chair"}]}
+{"id": 249, "lang": "ur", "text": "ٹی وی لاؤنج میں صوفہ رکھ دیں", "gold": [{"op": "add_furniture", "room": "r1", "category": "Sofa"}]}
+{"id": 250, "lang": "ur", "text": "بیڈروم 3 میں ایک الماری لگا دیں", "gold": [{"op": "add_furniture", "room": "r5", "category": "Wardrobe"}]}
+{"id": 251, "lang": "ur", "text": "ڈائننگ سے کرسی ہٹا دیں", "gold": [{"op": "remove_furniture", "room": "r11", "category": "Chair"}]}
+{"id": 252, "lang": "ur", "text": "بیڈروم 1 سے الماری ہٹا دیں", "gold": [{"op": "remove_furniture", "room": "r3", "category": "Wardrobe"}]}
+{"id": 253, "lang": "ur", "text": "ڈائننگ سے کرسی ہٹا دیں", "gold": [{"op": "remove_furniture", "room": "r11", "category": "Chair"}]}
+{"id": 254, "lang": "ur", "text": "بیڈروم 1 سے الماری ہٹا دیں", "gold": [{"op": "remove_furniture", "room": "r3", "category": "Wardrobe"}]}
+{"id": 255, "lang": "ur", "text": "ڈائننگ سے کرسی ہٹا دیں", "gold": [{"op": "remove_furniture", "room": "r11", "category": "Chair"}]}
+{"id": 256, "lang": "ur", "text": "بیڈروم 3 سے اسٹڈی ٹیبل ہٹا دیں", "gold": [{"op": "remove_furniture", "room": "r5", "category": "Desk"}]}
+{"id": 257, "lang": "ur", "text": "ٹی وی لاؤنج سے سینٹر ٹیبل ہٹا دیں", "gold": [{"op": "remove_furniture", "room": "r1", "category": "CoffeeTable"}]}
+{"id": 258, "lang": "ur", "text": "بیڈروم 1 کو خالی کر دیں", "gold": [{"op": "remove_furniture", "room": "r3"}]}
+{"id": 259, "lang": "ur", "text": "لاؤنج میں صوفہ کو بائیں طرف ایک فٹ سرکا دیں", "gold": [{"op": "move_furniture", "room": "r1", "category": "Sofa", "direction": "west", "distance_m": 0.3}]}
+{"id": 260, "lang": "ur", "text": "بیڈروم 1 میں بیڈ کو نیچے والی طرف دو فٹ سرکا دیں", "gold": [{"op": "move_furniture", "room": "r3", "category": "Bed", "direction": "south", "distance_m": 0.61}]}
+{"id": 261, "lang": "ur", "text": "ٹی وی لاؤنج میں صوفہ کو مشرق طرف سرکا دیں", "gold": [{"op": "move_furniture", "room": "r1", "category": "Sofa", "direction": "east"}]}
+{"id": 262, "lang": "ur", "text": "ٹی وی لاؤنج میں صوفہ کو مغرب طرف دو فٹ سرکا دیں", "gold": [{"op": "move_furniture", "room": "r1", "category": "Sofa", "direction": "west", "distance_m": 0.61}]}
+{"id": 263, "lang": "ur", "text": "ٹی وی لاؤنج میں صوفہ کو مشرق طرف دو فٹ سرکا دیں", "gold": [{"op": "move_furniture", "room": "r1", "category": "Sofa", "direction": "east", "distance_m": 0.61}]}
+{"id": 264, "lang": "ur", "text": "لاؤنج میں ٹی وی اسٹینڈ کو نیچے والی طرف ایک فٹ سرکا دیں", "gold": [{"op": "move_furniture", "room": "r1", "category": "TVStand", "direction": "south", "distance_m": 0.3}]}
+{"id": 265, "lang": "ur", "text": "بیڈروم 2 میں بیڈ کو جنوب طرف سرکا دیں", "gold": [{"op": "move_furniture", "room": "r4", "category": "Bed", "direction": "south"}]}
+{"id": 266, "lang": "ur", "text": "لاؤنج میں ٹی وی اسٹینڈ کو بائیں طرف دو فٹ سرکا دیں", "gold": [{"op": "move_furniture", "room": "r1", "category": "TVStand", "direction": "west", "distance_m": 0.61}]}
+{"id": 267, "lang": "ur", "text": "ٹی وی لاؤنج کا صوفہ گھما دیں", "gold": [{"op": "rotate_furniture", "room": "r1", "category": "Sofa"}]}
+{"id": 268, "lang": "ur", "text": "بیڈروم 2 کا بیڈ 90 ڈگری گھما دیں", "gold": [{"op": "rotate_furniture", "room": "r4", "category": "Bed", "degrees": 90}]}
+{"id": 269, "lang": "ur", "text": "بیڈروم 2 کا بیڈ 180 ڈگری گھما دیں", "gold": [{"op": "rotate_furniture", "room": "r4", "category": "Bed", "degrees": 180}]}
+{"id": 270, "lang": "ur", "text": "ڈرائنگ روم کا صوفہ 90 ڈگری گھما دیں", "gold": [{"op": "rotate_furniture", "room": "r0", "category": "Sofa", "degrees": 90}]}
+{"id": 271, "lang": "ur", "text": "ٹی وی لاؤنج کا صوفہ گھما دیں", "gold": [{"op": "rotate_furniture", "room": "r1", "category": "Sofa"}]}
+{"id": 272, "lang": "ur", "text": "بیڈروم 2 کا فرنیچر نئی ترتیب سے لگائیں", "gold": [{"op": "refurnish_room", "room": "r4"}]}
+{"id": 273, "lang": "ur", "text": "بیڈروم 2 کا فرنیچر نئی ترتیب سے لگائیں", "gold": [{"op": "refurnish_room", "room": "r4"}]}
+{"id": 274, "lang": "ur", "text": "کچن کا فرنیچر نئی ترتیب سے لگائیں", "gold": [{"op": "refurnish_room", "room": "r2"}]}
+{"id": 275, "lang": "ur", "text": "ٹی وی لاؤنج کا فرنیچر نئی ترتیب سے لگائیں", "gold": [{"op": "refurnish_room", "room": "r1"}]}
+{"id": 276, "lang": "ur", "text": "بیڈروم 3 کا فرنیچر نئی ترتیب سے لگائیں", "gold": [{"op": "refurnish_room", "room": "r5"}]}
+{"id": 277, "lang": "ur", "text": "باورچی خانہ کی دیواروں کا رنگ کریم کر دیں", "gold": [{"op": "set_material", "room": "r2", "surface": "wall", "material": "cream"}]}
+{"id": 278, "lang": "ur", "text": "پورے گھر کی دیواروں کا رنگ کریم کر دیں", "gold": [{"op": "set_material", "room": "all", "surface": "wall", "material": "cream"}]}
+{"id": 279, "lang": "ur", "text": "کچن کا فرش لکڑی کا کر دیں", "gold": [{"op": "set_material", "room": "r2", "surface": "floor", "material": "oak_parquet"}]}
+{"id": 280, "lang": "ur", "text": "باورچی خانہ کا فرش لکڑی کا کر دیں", "gold": [{"op": "set_material", "room": "r2", "surface": "floor", "material": "oak_parquet"}]}
+{"id": 281, "lang": "ur", "text": "پورے گھر کا فرش سفید ماربل کر دیں", "gold": [{"op": "set_material", "room": "all", "surface": "floor", "material": "white_marble"}]}
+{"id": 282, "lang": "ur", "text": "ڈرائنگ روم کا فرش گرے ٹائلز کر دیں", "gold": [{"op": "set_material", "room": "r0", "surface": "floor", "material": "grey_tiles"}]}
+{"id": 283, "lang": "ur", "text": "کچن کی دیواروں کا رنگ سبز کر دیں", "gold": [{"op": "set_material", "room": "r2", "surface": "wall", "material": "sage_green"}]}
+{"id": 284, "lang": "ur", "text": "کچن کا فرش سفید ماربل کر دیں", "gold": [{"op": "set_material", "room": "r2", "surface": "floor", "material": "white_marble"}]}
+{"id": 285, "lang": "ur", "text": "لاؤنج کی دیواروں کا رنگ سبز کر دیں", "gold": [{"op": "set_material", "room": "r1", "surface": "wall", "material": "sage_green"}]}
+{"id": 286, "lang": "ur", "text": "کچن کا فرش قالین کر دیں", "gold": [{"op": "set_material", "room": "r2", "surface": "floor", "material": "grey_carpet"}]}
+{"id": 287, "lang": "ur", "text": "لاؤنج کی شمال دیوار میں کھڑکی بنا دیں", "gold": [{"op": "add_opening", "room": "r1", "kind": "window", "side": "north"}]}
+{"id": 288, "lang": "ur", "text": "بیڈروم 2 کی اوپر والی دیوار میں دروازہ بنا دیں", "gold": [{"op": "add_opening", "room": "r4", "kind": "door", "side": "north"}]}
+{"id": 289, "lang": "ur", "text": "بیڈروم 3 کی دائیں دیوار میں کھڑکی بنا دیں", "gold": [{"op": "add_opening", "room": "r5", "kind": "window", "side": "east"}]}
+{"id": 290, "lang": "ur", "text": "لاؤنج کی بائیں دیوار میں کھڑکی بنا دیں", "gold": [{"op": "add_opening", "room": "r1", "kind": "window", "side": "west"}]}
+{"id": 291, "lang": "ur", "text": "بیڈروم 1 کی شمال دیوار میں دروازہ بنا دیں", "gold": [{"op": "add_opening", "room": "r3", "kind": "door", "side": "north"}]}
+{"id": 292, "lang": "ur", "text": "ڈرائنگ روم کی دائیں دیوار میں کھڑکی بنا دیں", "gold": [{"op": "add_opening", "room": "r0", "kind": "window", "side": "east"}]}
+{"id": 293, "lang": "ur", "text": "ٹی وی لاؤنج کی دروازہ بند کر دیں", "gold": [{"op": "remove_opening", "room": "r1", "kind": "door"}]}
+{"id": 294, "lang": "ur", "text": "باورچی خانہ کی کھڑکی بند کر دیں", "gold": [{"op": "remove_opening", "room": "r2", "kind": "window"}]}
+{"id": 295, "lang": "ur", "text": "بیڈروم 1 کی دروازہ بند کر دیں", "gold": [{"op": "remove_opening", "room": "r3", "kind": "door"}]}
+{"id": 296, "lang": "ur", "text": "بیڈروم 1 کی کھڑکی بند کر دیں", "gold": [{"op": "remove_opening", "room": "r3", "kind": "window"}]}
+{"id": 297, "lang": "ur", "text": "چھت کی اونچائی 10 فٹ کر دیں", "gold": [{"op": "set_wall_height", "height_m": 3.05}]}
+{"id": 298, "lang": "ur", "text": "چھت کی اونچائی 12 فٹ کر دیں", "gold": [{"op": "set_wall_height", "height_m": 3.66}]}
+{"id": 299, "lang": "ur", "text": "چھت کی اونچائی 12 فٹ کر دیں", "gold": [{"op": "set_wall_height", "height_m": 3.66}]}

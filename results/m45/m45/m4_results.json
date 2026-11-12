@@ -1,0 +1,100 @@
+[
+ {
+  "model": "rules",
+  "accuracy": {
+   "en": 0.9,
+   "all": 0.85,
+   "ru": 0.78,
+   "ur": 0.87
+  },
+  "per_op": {
+   "resize_room": 1.0,
+   "set_room_type": 0.5666666666666667,
+   "rename_room": 0.13333333333333333,
+   "add_furniture": 0.9666666666666667,
+   "remove_furniture": 0.9166666666666666,
+   "move_furniture": 0.9166666666666666,
+   "rotate_furniture": 1.0,
+   "refurnish_room": 0.4666666666666667,
+   "set_material": 0.8,
+   "add_opening": 1.0,
+   "remove_opening": 1.0,
+   "set_wall_height": 1.0
+  }
+ },
+ {
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "accuracy": {
+   "en": 0.28,
+   "all": 0.16333333333333333,
+   "ru": 0.12,
+   "ur": 0.09
+  },
+  "per_op": {
+   "resize_room": 0.038461538461538464,
+   "set_room_type": 0.13333333333333333,
+   "rename_room": 0.4,
+   "add_furniture": 0.23333333333333334,
+   "remove_furniture": 0.08333333333333333,
+   "move_furniture": 0.125,
+   "rotate_furniture": 0.26666666666666666,
+   "refurnish_room": 0.3333333333333333,
+   "set_material": 0.16666666666666666,
+   "add_opening": 0.16666666666666666,
+   "remove_opening": 0.0,
+   "set_wall_height": 0.7777777777777778
+  },
+  "seconds_total": 313.34182047843933,
+  "sec_per_cmd": 1.0444727452596028
+ },
+ {
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "accuracy": {
+   "en": 0.71,
+   "all": 0.5666666666666667,
+   "ru": 0.54,
+   "ur": 0.45
+  },
+  "per_op": {
+   "resize_room": 0.5384615384615384,
+   "set_room_type": 0.4666666666666667,
+   "rename_room": 1.0,
+   "add_furniture": 0.7,
+   "remove_furniture": 0.5416666666666666,
+   "move_furniture": 0.6666666666666666,
+   "rotate_furniture": 0.5333333333333333,
+   "refurnish_room": 1.0,
+   "set_material": 0.5,
+   "add_opening": 0.5,
+   "remove_opening": 0.0,
+   "set_wall_height": 0.2222222222222222
+  },
+  "seconds_total": 553.8879005908966,
+  "sec_per_cmd": 1.8462930091222127
+ },
+ {
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "accuracy": {
+   "en": 0.75,
+   "all": 0.6166666666666667,
+   "ru": 0.71,
+   "ur": 0.39
+  },
+  "per_op": {
+   "resize_room": 0.5512820512820513,
+   "set_room_type": 0.5666666666666667,
+   "rename_room": 0.8666666666666667,
+   "add_furniture": 0.6333333333333333,
+   "remove_furniture": 0.5833333333333334,
+   "move_furniture": 0.7916666666666666,
+   "rotate_furniture": 0.6666666666666666,
+   "refurnish_room": 0.8,
+   "set_material": 0.6666666666666666,
+   "add_opening": 0.4444444444444444,
+   "remove_opening": 0.08333333333333333,
+   "set_wall_height": 1.0
+  },
+  "seconds_total": 1253.2424461841583,
+  "sec_per_cmd": 4.1774748269716895
+ }
+]

@@ -1,0 +1,38 @@
+{
+ "real": {
+  "objects_per_room": 5.32,
+  "out_of_room_rate": 0.0,
+  "collision_rate_objects": 0.22055137844611528,
+  "colliding_pairs_rate": 0.06114634438195525
+ },
+ "free": {
+  "objects_per_room": 5.335,
+  "out_of_room_rate": 0.08684786004373633,
+  "collision_rate_objects": 0.31427678850359264,
+  "colliding_pairs_rate": 0.0988329686360321,
+  "category_kl": {
+   "Kitchen": 0.11276597213217103,
+   "LivingRoom": 0.14453604511855167,
+   "Bedroom": 0.15253123455456927,
+   "Bathroom": 0.13951543112292236
+  },
+  "category_kl_mean": 0.1373371707320536,
+  "fid": 5.303027153015137
+ },
+ "constrained": {
+  "objects_per_room": 4.295,
+  "out_of_room_rate": 0.0,
+  "collision_rate_objects": 0.0,
+  "colliding_pairs_rate": 0.0,
+  "category_kl": {
+   "Kitchen": 0.20796668163964652,
+   "LivingRoom": 0.3063770054959061,
+   "Bedroom": 0.32742107556714284,
+   "Bathroom": 0.17264644878878843
+  },
+  "category_kl_mean": 0.25360280287287096,
+  "fid": 4.723263740539551
+ },
+ "fid_real_half_vs_half": 6.040832996368408,
+ "n_eval_rooms": 600
+}
