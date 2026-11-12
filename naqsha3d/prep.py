@@ -78,8 +78,9 @@ def main(argv=None):
     ap.add_argument("--train_sketches", type=int, default=6)
     ap.add_argument("--size", type=int, default=512)
     ap.add_argument("--no_sketches", action="store_true", help="labels/images only (e.g. for high-res M2)")
+    ap.add_argument("--splits", default="train,val,test")
     a = ap.parse_args(argv)
-    for split in ("train", "val", "test"):
+    for split in a.splits.split(","):
         os.makedirs(os.path.join(a.out, split), exist_ok=True)
         ids = [l.strip() for l in open(os.path.join(a.root, f"{split}.txt")) if l.strip()]
         if a.limit:

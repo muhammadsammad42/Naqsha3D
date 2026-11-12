@@ -83,7 +83,7 @@ def main(argv=None):
     unet = make_unet().to(dev)
     print("diffusion U-Net params %.1fM" % (sum(p.numel() for p in unet.parameters()) / 1e6), flush=True)
     ema = copy.deepcopy(unet).eval().requires_grad_(False)
-    net = torch.nn.DataParallel(unet) if torch.cuda.device_count() > 1 else unet
+    net = unet  # single GPU: diffusers models break under nn.DataParallel (dtype lookup on replicas)
     sch = DDPMScheduler(num_train_timesteps=1000, beta_schedule="squaredcos_cap_v2")
     opt = torch.optim.AdamW(unet.parameters(), lr=1e-4, weight_decay=1e-4)
     scaler = torch.amp.GradScaler()

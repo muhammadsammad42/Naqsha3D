@@ -1,0 +1,55 @@
+[{"stream_name":"stderr","time":1.9548095490000001,"data":"/kaggle/src/script.py:5: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":1.954881967,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(_PKG))).extractall(\"/kaggle/tmp/src\")\n"}
+,{"stream_name":"stdout","time":6.775938578,"data":"\n"}
+,{"stream_name":"stdout","time":49.500082997,"data":"diffusion U-Net params 43.7M\n"}
+,{"stream_name":"stderr","time":60.651015723,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":60.652053165,"data":"  File \"/kaggle/src/script.py\", line 13, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":60.652070574,"data":"    train_m1_diffusion.main([\"--data\", data, \"--out\", \"/kaggle/working/diff\", \"--m1\", f(\"/kaggle/input/**/m1_sketch2plan_G.pt\"),\n"}
+,{"stream_name":"stderr","time":60.652075094,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":60.652078639,"data":"                             \"--m2\", f(\"/kaggle/input/**/m2_planparser.pt\"), \"--time_budget_h\", \"4.0\", \"--bs\", \"24\"])\n"}
+,{"stream_name":"stderr","time":60.652082392,"data":"                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":60.652085626,"data":"  File \"/kaggle/tmp/src/naqsha3d/train_m1_diffusion.py\", line 100, in main\n"}
+,{"stream_name":"stderr","time":60.652088775,"data":"    pred = net(torch.cat([xt, sk], 1), t).sample\n"}
+,{"stream_name":"stderr","time":60.652091888,"data":"           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":60.652094931,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":60.652098126,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":60.652101108,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":60.652104156,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":60.652107282,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":60.652110285,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/parallel/data_parallel.py\", line 197, in forward\n"}
+,{"stream_name":"stderr","time":60.652113506,"data":"    outputs = self.parallel_apply(replicas, inputs, module_kwargs)\n"}
+,{"stream_name":"stderr","time":60.652116616,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/parallel/data_parallel.py\", line 214, in parallel_apply\n"}
+,{"stream_name":"stderr","time":60.652119758,"data":"    return parallel_apply(\n"}
+,{"stream_name":"stderr","time":60.652122744,"data":"        replicas, inputs, kwargs, self.device_ids[: len(replicas)]\n"}
+,{"stream_name":"stderr","time":60.652125808,"data":"    )\n"}
+,{"stream_name":"stderr","time":60.652128858,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/parallel/parallel_apply.py\", line 144, in parallel_apply\n"}
+,{"stream_name":"stderr","time":60.652131978,"data":"    output.reraise()\n"}
+,{"stream_name":"stderr","time":60.652135362,"data":"    ~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":60.652138332,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/_utils.py\", line 785, in reraise\n"}
+,{"stream_name":"stderr","time":60.652141432,"data":"    raise exception\n"}
+,{"stream_name":"stderr","time":60.652155308,"data":"UnboundLocalError: Caught UnboundLocalError in replica 0 on device 0.\n"}
+,{"stream_name":"stderr","time":60.652157988,"data":"Original Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":60.652160386,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/parallel/parallel_apply.py\", line 114, in _worker\n"}
+,{"stream_name":"stderr","time":60.652162913,"data":"    output = module(*input, **kwargs)\n"}
+,{"stream_name":"stderr","time":60.652165805,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":60.65216839,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":60.652170754,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":60.652173075,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":60.652175588,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":60.652178004,"data":"  File \"/usr/local/lib/python3.13/dist-packages/diffusers/models/unets/unet_2d.py\", line 292, in forward\n"}
+,{"stream_name":"stderr","time":60.652180541999996,"data":"    t_emb = t_emb.to(dtype=self.dtype)\n"}
+,{"stream_name":"stderr","time":60.652182887,"data":"                           ^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":60.65218525,"data":"  File \"/usr/local/lib/python3.13/dist-packages/diffusers/models/modeling_utils.py\", line 2102, in dtype\n"}
+,{"stream_name":"stderr","time":60.652187854,"data":"    return get_parameter_dtype(self)\n"}
+,{"stream_name":"stderr","time":60.652190202,"data":"  File \"/usr/local/lib/python3.13/dist-packages/diffusers/models/modeling_utils.py\", line 207, in get_parameter_dtype\n"}
+,{"stream_name":"stderr","time":60.652192764,"data":"    def find_tensor_attributes(module: nn.Module) -\u003e list[tuple[str, Tensor]]:\n"}
+,{"stream_name":"stderr","time":60.652195282,"data":"                                                          ^^^^^\n"}
+,{"stream_name":"stderr","time":60.652197673,"data":"UnboundLocalError: cannot access local variable 'tuple' where it is not associated with a value\n"}
+,{"stream_name":"stderr","time":60.652200262,"data":"\n"}
+,{"stream_name":"stderr","time":70.038390016,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":70.038422483,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":70.320100575,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":70.320132016,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":71.130179181,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":72.18840369,"data":"[NbConvertApp] Writing 361374 bytes to __results__.html\n"}
+]
