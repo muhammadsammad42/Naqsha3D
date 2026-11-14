@@ -1,0 +1,133 @@
+[{"stream_name":"stderr","time":0.715487348,"data":"/kaggle/src/script.py:5: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":0.71556108,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(_PKG))).extractall(\"/kaggle/tmp/src\")\n"}
+,{"stream_name":"stdout","time":203.500572251,"data":"train 0/4200 1s\n"}
+,{"stream_name":"stdout","time":218.932140595,"data":"train 200/4200 17s\n"}
+,{"stream_name":"stdout","time":232.934522495,"data":"train 400/4200 31s\n"}
+,{"stream_name":"stderr","time":238.444423325,"data":"libpng warning: iCCP: profile 'ICC Profile': 'GRAY': Gray color space not permitted on RGB PNG\n"}
+,{"stream_name":"stderr","time":239.734395755,"data":"libpng warning: iCCP: profile 'ICC Profile': 'CMYK': invalid ICC profile color space\n"}
+,{"stream_name":"stdout","time":247.731111039,"data":"train 600/4200 46s\n"}
+,{"stream_name":"stderr","time":261.334311833,"data":"libpng warning: iCCP: profile 'ICC Profile': 'CMYK': invalid ICC profile color space\n"}
+,{"stream_name":"stdout","time":263.462145655,"data":"train 800/4200 61s\n"}
+,{"stream_name":"stderr","time":264.313201447,"data":"libpng warning: iCCP: profile 'ICC Profile': 'CMYK': invalid ICC profile color space\n"}
+,{"stream_name":"stderr","time":270.274296044,"data":"libpng warning: iCCP: profile 'ICC Profile': 'CMYK': invalid ICC profile color space\n"}
+,{"stream_name":"stdout","time":278.599472086,"data":"train 1000/4200 77s\n"}
+,{"stream_name":"stdout","time":292.978362021,"data":"train 1200/4200 91s\n"}
+,{"stream_name":"stderr","time":295.553434488,"data":"libpng warning: iCCP: profile 'ICC Profile': 'GRAY': Gray color space not permitted on RGB PNG\n"}
+,{"stream_name":"stderr","time":296.992687684,"data":"libpng warning: iCCP: profile 'ICC Profile': 'GRAY': Gray color space not permitted on RGB PNG\n"}
+,{"stream_name":"stdout","time":307.98843444,"data":"train 1400/4200 106s\n"}
+,{"stream_name":"stderr","time":309.383308403,"data":"libpng warning: iCCP: profile 'ICC Profile': 'GRAY': Gray color space not permitted on RGB PNG\n"}
+,{"stream_name":"stderr","time":312.537073254,"data":"libpng warning: iCCP: profile 'ICC Profile': 'CMYK': invalid ICC profile color space\n"}
+,{"stream_name":"stdout","time":322.905122734,"data":"train 1600/4200 121s\n"}
+,{"stream_name":"stdout","time":337.022439623,"data":"train 1800/4200 135s\n"}
+,{"stream_name":"stderr","time":342.605163276,"data":"libpng warning: iCCP: profile 'ICC Profile': 'GRAY': Gray color space not permitted on RGB PNG\n"}
+,{"stream_name":"stdout","time":350.887364907,"data":"train 2000/4200 149s\n"}
+,{"stream_name":"stdout","time":366.135641081,"data":"train 2200/4200 164s\n"}
+,{"stream_name":"stderr","time":367.074515205,"data":"libpng warning: iCCP: profile 'ICC Profile': 'GRAY': Gray color space not permitted on RGB PNG\n"}
+,{"stream_name":"stdout","time":380.030437204,"data":"train 2400/4200 178s\n"}
+,{"stream_name":"stderr","time":381.770825161,"data":"libpng warning: iCCP: profile 'ICC Profile': 'GRAY': Gray color space not permitted on RGB PNG\n"}
+,{"stream_name":"stdout","time":393.601883163,"data":"train 2600/4200 192s\n"}
+,{"stream_name":"stdout","time":408.44330316,"data":"train 2800/4200 206s\n"}
+,{"stream_name":"stdout","time":422.141250044,"data":"train 3000/4200 220s\n"}
+,{"stream_name":"stderr","time":428.0853287,"data":"libpng warning: iCCP: profile 'ICC Profile': 'GRAY': Gray color space not permitted on RGB PNG\n"}
+,{"stream_name":"stderr","time":430.439321003,"data":"libpng warning: iCCP: profile 'ICC Profile': 'GRAY': Gray color space not permitted on RGB PNG\n"}
+,{"stream_name":"stderr","time":431.237947241,"data":"libpng warning: iCCP: profile 'ICC Profile': 'GRAY': Gray color space not permitted on RGB PNG\n"}
+,{"stream_name":"stdout","time":435.888352427,"data":"train 3200/4200 234s\n"}
+,{"stream_name":"stdout","time":449.932690685,"data":"train 3400/4200 248s\n"}
+,{"stream_name":"stdout","time":462.941740637,"data":"train 3600/4200 261s\n"}
+,{"stream_name":"stderr","time":474.460070768,"data":"libpng warning: iCCP: profile 'ICC Profile': 'desc': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":474.460113081,"data":"libpng warning: iCCP: profile 'ICC Profile': 'wtpt': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":474.460126943,"data":"libpng warning: iCCP: profile 'ICC Profile': 'bkpt': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":474.460133099,"data":"libpng warning: iCCP: profile 'ICC Profile': 'rXYZ': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":474.460139042,"data":"libpng warning: iCCP: profile 'ICC Profile': 'gXYZ': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":474.460144661,"data":"libpng warning: iCCP: profile 'ICC Profile': 'bXYZ': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":474.46015844,"data":"libpng warning: iCCP: profile 'ICC Profile': 'dmnd': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":474.460162661,"data":"libpng warning: iCCP: profile 'ICC Profile': 'dmdd': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":474.460166508,"data":"libpng warning: iCCP: profile 'ICC Profile': 'vued': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":474.460170376,"data":"libpng warning: iCCP: profile 'ICC Profile': 'view': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":474.460174385,"data":"libpng warning: iCCP: profile 'ICC Profile': 'lumi': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":474.460178232,"data":"libpng warning: iCCP: profile 'ICC Profile': 'meas': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":474.460182091,"data":"libpng warning: iCCP: profile 'ICC Profile': 'tech': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":474.460185943,"data":"libpng warning: iCCP: profile 'ICC Profile': 'rTRC': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":474.460189842,"data":"libpng warning: iCCP: profile 'ICC Profile': 'gTRC': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":474.460193687,"data":"libpng warning: iCCP: profile 'ICC Profile': 'bTRC': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stdout","time":476.962695499,"data":"train 3800/4200 275s\n"}
+,{"stream_name":"stdout","time":489.708875534,"data":"train 4000/4200 288s\n"}
+,{"stream_name":"stderr","time":490.046724645,"data":"libpng warning: iCCP: profile 'ICC Profile': 'GRAY': Gray color space not permitted on RGB PNG\n"}
+,{"stream_name":"stderr","time":494.36516983,"data":"libpng warning: iCCP: profile 'ICC Profile': 'GRAY': Gray color space not permitted on RGB PNG\n"}
+,{"stream_name":"stdout","time":504.988515881,"data":"train: 4199/4200 ok in 303s\n"}
+,{"stream_name":"stdout","time":506.387795887,"data":"val 0/400 1s\n"}
+,{"stream_name":"stdout","time":520.557864618,"data":"val 200/400 16s\n"}
+,{"stream_name":"stderr","time":527.562049789,"data":"libpng warning: iCCP: profile 'ICC Profile': 'desc': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":527.562098341,"data":"libpng warning: iCCP: profile 'ICC Profile': 'wtpt': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":527.56211824,"data":"libpng warning: iCCP: profile 'ICC Profile': 'bkpt': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":527.562123088,"data":"libpng warning: iCCP: profile 'ICC Profile': 'rXYZ': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":527.562127287,"data":"libpng warning: iCCP: profile 'ICC Profile': 'gXYZ': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":527.562131371,"data":"libpng warning: iCCP: profile 'ICC Profile': 'bXYZ': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":527.562135445,"data":"libpng warning: iCCP: profile 'ICC Profile': 'dmnd': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":527.562139524,"data":"libpng warning: iCCP: profile 'ICC Profile': 'dmdd': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":527.562143702,"data":"libpng warning: iCCP: profile 'ICC Profile': 'vued': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":527.562150283,"data":"libpng warning: iCCP: profile 'ICC Profile': 'view': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":527.562159421,"data":"libpng warning: iCCP: profile 'ICC Profile': 'lumi': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":527.562162235,"data":"libpng warning: iCCP: profile 'ICC Profile': 'meas': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":527.562165037,"data":"libpng warning: iCCP: profile 'ICC Profile': 'tech': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":527.562167742,"data":"libpng warning: iCCP: profile 'ICC Profile': 'rTRC': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":527.562170526,"data":"libpng warning: iCCP: profile 'ICC Profile': 'gTRC': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stderr","time":527.562175445,"data":"libpng warning: iCCP: profile 'ICC Profile': 'bTRC': ICC profile tag start not a multiple of 4\n"}
+,{"stream_name":"stdout","time":533.314798478,"data":"val: 400/400 ok in 28s\n"}
+,{"stream_name":"stdout","time":534.610015427,"data":"test 0/400 1s\n"}
+,{"stream_name":"stderr","time":546.78199388,"data":"libpng warning: iCCP: profile 'ICC Profile': 'GRAY': Gray color space not permitted on RGB PNG\n"}
+,{"stream_name":"stdout","time":548.936100974,"data":"test 200/400 16s\n"}
+,{"stream_name":"stderr","time":557.277380228,"data":"libpng warning: iCCP: profile 'ICC Profile': 'GRAY': Gray color space not permitted on RGB PNG\n"}
+,{"stream_name":"stdout","time":562.000501271,"data":"test: 400/400 ok in 29s\n"}
+,{"stream_name":"stdout","time":562.739515933,"data":"test 0/400 1s\n"}
+,{"stream_name":"stderr","time":569.667111691,"data":"libpng warning: iCCP: profile 'ICC Profile': 'GRAY': Gray color space not permitted on RGB PNG\n"}
+,{"stream_name":"stdout","time":570.984547288,"data":"test 200/400 9s\n"}
+,{"stream_name":"stderr","time":575.402293363,"data":"libpng warning: iCCP: profile 'ICC Profile': 'GRAY': Gray color space not permitted on RGB PNG\n"}
+,{"stream_name":"stdout","time":577.719209734,"data":"test: 400/400 ok in 16s\n"}
+,{"stream_name":"stdout","time":692.800369115,"data":"warm start from /kaggle/input/datasets/muhammadsammadisrar/naqsha3d-weights/m2_planparser.pt\n"}
+,{"stream_name":"stdout","time":692.80189603,"data":"M2 PlanParser params: 24.5M\n"}
+,{"stream_name":"stderr","time":692.805775625,"data":"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py:1118: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.\n"}
+,{"stream_name":"stderr","time":692.805814016,"data":"  super().__init__(loader)\n"}
+,{"stream_name":"stdout","time":32592.647463301,"data":"{\"epoch\": 0, \"loss\": [0.8804, 0.7102, 0.1334, 0.0037], \"val\": {\"wall_iou\": 0.7738177260268753, \"room_miou\": 0.6429315633290651, \"n\": 400, \"window_precision\": 0.8278662917838175, \"window_recall\": 0.8573277256551278, \"window_f1\": 0.842339478703115, \"window_pixel_iou\": 0.7501837324605135, \"door_precision\": 0.8208492366412213, \"door_recall\": 0.9024390243902439, \"door_f1\": 0.8597126795752655, \"door_pixel_iou\": 0.6652182758994043}, \"elapsed_min\": 531.664052438736}\n"}
+,{"stream_name":"stdout","time":32592.757086485,"data":"time budget reached\n"}
+,{"stream_name":"stdout","time":33550.260991124,"data":"TEST img {\"wall_iou\": 0.7800925152647938, \"room_miou\": 0.5857688179378875, \"n\": 400, \"window_precision\": 0.8018070533372195, \"window_recall\": 0.8364244451200973, \"window_f1\": 0.8187500000000001, \"window_pixel_iou\": 0.7457503145539719, \"door_precision\": 0.8265005662514157, \"door_recall\": 0.9014328063241107, \"door_f1\": 0.8623419591161526, \"door_pixel_iou\": 0.6544083601945877}\n"}
+,{"stream_name":"stdout","time":34499.105478459,"data":"TEST clean {\"wall_iou\": 0.9959300408401848, \"room_miou\": 0.48478462812444995, \"n\": 400, \"window_precision\": 0.9775936157151627, \"window_recall\": 0.9683794466403162, \"window_f1\": 0.9729647166641209, \"window_pixel_iou\": 0.9939261126508028, \"door_precision\": 0.972972972972973, \"door_recall\": 0.9960474308300395, \"door_f1\": 0.984375, \"door_pixel_iou\": 0.9861021824457177}\n"}
+,{"stream_name":"stderr","time":34500.473838631,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":34500.475601668,"data":"  File \"/kaggle/src/script.py\", line 15, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":34500.475630897,"data":"    hires.run(\"/kaggle/tmp/cc768\", \"/kaggle/tmp/cc512\", g(\"/kaggle/input/**/m2_planparser.pt\")[0], epochs=16, budget_h=5.0)\n"}
+,{"stream_name":"stderr","time":34500.475640407,"data":"    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":34500.475648424,"data":"  File \"/kaggle/tmp/src/naqsha3d/hires.py\", line 17, in run\n"}
+,{"stream_name":"stderr","time":34500.475653664,"data":"    m = PlanParser().to(dev).eval(); m.load_state_dict(torch.load(f\"{out}/m2_planparser.pt\", map_location=dev))\n"}
+,{"stream_name":"stderr","time":34500.47566019,"data":"        ~~~~~~~~~~~~~~~^^^^^\n"}
+,{"stream_name":"stderr","time":34500.475665985,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1384, in to\n"}
+,{"stream_name":"stderr","time":34500.475672806,"data":"    return self._apply(convert)\n"}
+,{"stream_name":"stderr","time":34500.475678687,"data":"           ~~~~~~~~~~~^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":34500.475684496,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 934, in _apply\n"}
+,{"stream_name":"stderr","time":34500.475690622,"data":"    module._apply(fn)\n"}
+,{"stream_name":"stderr","time":34500.475696486,"data":"    ~~~~~~~~~~~~~^^^^\n"}
+,{"stream_name":"stderr","time":34500.475701507,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 934, in _apply\n"}
+,{"stream_name":"stderr","time":34500.475706765,"data":"    module._apply(fn)\n"}
+,{"stream_name":"stderr","time":34500.475711756,"data":"    ~~~~~~~~~~~~~^^^^\n"}
+,{"stream_name":"stderr","time":34500.475716647,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 965, in _apply\n"}
+,{"stream_name":"stderr","time":34500.475744681,"data":"    param_applied = fn(param)\n"}
+,{"stream_name":"stderr","time":34500.475748865,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1370, in convert\n"}
+,{"stream_name":"stderr","time":34500.475753202,"data":"    return t.to(\n"}
+,{"stream_name":"stderr","time":34500.475763602,"data":"           ~~~~^\n"}
+,{"stream_name":"stderr","time":34500.475766801,"data":"        device,\n"}
+,{"stream_name":"stderr","time":34500.475769493,"data":"        ^^^^^^^\n"}
+,{"stream_name":"stderr","time":34500.47577213,"data":"        dtype if t.is_floating_point() or t.is_complex() else None,\n"}
+,{"stream_name":"stderr","time":34500.475774848,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":34500.475777524,"data":"        non_blocking,\n"}
+,{"stream_name":"stderr","time":34500.475780193,"data":"        ^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":34500.475782767,"data":"    )\n"}
+,{"stream_name":"stderr","time":34500.475785338,"data":"    ^\n"}
+,{"stream_name":"stderr","time":34500.47578789,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py\", line 471, in _lazy_init\n"}
+,{"stream_name":"stderr","time":34500.475790822,"data":"    raise AssertionError(\"Torch not compiled with CUDA enabled\")\n"}
+,{"stream_name":"stderr","time":34500.475794252,"data":"AssertionError: Torch not compiled with CUDA enabled\n"}
+,{"stream_name":"stderr","time":34505.037252456,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":34505.037292645,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":34505.404377071,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":34505.404460822,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":34506.609167162,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":34507.842317757,"data":"[NbConvertApp] Writing 362603 bytes to __results__.html\n"}
+]

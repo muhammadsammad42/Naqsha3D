@@ -23,7 +23,7 @@ def find_weights(weights_dir, name):
     return None
 
 
-def normalise_photo(img_rgb: np.ndarray, margin=0.04) -> np.ndarray:
+def normalise_photo(img_rgb: np.ndarray, margin=0.04, size: int = SIZE) -> np.ndarray:
     """Crop a phone photo / scan to the drawing and fit it into a 512x512 canvas (same framing as training)."""
     g = cv2.cvtColor(img_rgb, cv2.COLOR_RGB2GRAY)
     h, w = g.shape
@@ -48,10 +48,10 @@ def normalise_photo(img_rgb: np.ndarray, margin=0.04) -> np.ndarray:
     else:
         x0, x1 = np.percentile(xs, [0.2, 99.8]); y0, y1 = np.percentile(ys, [0.2, 99.8])
     bw, bh = max(x1 - x0, 1), max(y1 - y0, 1)
-    sc = SIZE * (1 - 2 * margin) / max(bw, bh)
-    A = np.array([[sc, 0, (SIZE - bw * sc) / 2 - x0 * sc], [0, sc, (SIZE - bh * sc) / 2 - y0 * sc]])
+    sc = size * (1 - 2 * margin) / max(bw, bh)
+    A = np.array([[sc, 0, (size - bw * sc) / 2 - x0 * sc], [0, sc, (size - bh * sc) / 2 - y0 * sc]])
     border = tuple(int(v) for v in np.median(img_rgb.reshape(-1, 3), 0))
-    return cv2.warpAffine(img_rgb, A, (SIZE, SIZE), flags=cv2.INTER_AREA if sc < 1 else cv2.INTER_LINEAR,
+    return cv2.warpAffine(img_rgb, A, (size, size), flags=cv2.INTER_AREA if sc < 1 else cv2.INTER_LINEAR,
                           borderMode=cv2.BORDER_CONSTANT, borderValue=border)
 
 
@@ -70,9 +70,16 @@ class Naqsha3D:
             self.m2 = PlanParser(pretrained=False).to(self.device).eval()
             self.m2.load_state_dict(torch.load(p, map_location=self.device))
         # fine-tuned parsers for the hybrid pipeline (geometry from M1 output, semantics from the raw sketch)
-        self.m2_m1 = self._load_m2(find_weights(weights_dir, "m2_planparser_ft_m1.pt"))
+        # recall-tuned M1-branch parser (room-count job) is preferred when present
+        self.m2_m1 = self._load_m2(find_weights(weights_dir, "m2_planparser_ft_m1_recall.pt")
+                                   or find_weights(weights_dir, "m2_planparser_ft_m1.pt"))
+        # vectoriser settings selected on the validation split (results/rc/rc/roomcount_results.json)
+        self.wall_thr = float(os.environ.get("NAQSHA_WALL_THR", 0.2))
+        self.min_room_px = int(os.environ.get("NAQSHA_MIN_ROOM_PX", 120))
         self.m2_sk = self._load_m2(find_weights(weights_dir, "m2_planparser_ft_sketch.pt"))
         self.icon_mode = os.environ.get("NAQSHA_ICONS", "union")
+        # 768 px parser for clean CAD plans (M1 switched off)
+        self.m2_768 = self._load_m2(find_weights(weights_dir, "m2_planparser_768.pt"))
         p = find_weights(weights_dir, "m3_layoutformer.pt")
         if p:
             from .furnish import load_layoutformer
@@ -87,7 +94,8 @@ class Naqsha3D:
 
     def status(self):
         return {"m1": self.m1 is not None, "m2": self.m2 is not None, "m3": self.m3 is not None,
-                "hybrid": self.m2_m1 is not None and self.m2_sk is not None, "device": str(self.device)}
+                "hybrid": self.m2_m1 is not None and self.m2_sk is not None,
+                "m2_768": self.m2_768 is not None, "device": str(self.device)}
 
     @torch.no_grad()
     def clean(self, canvas_rgb):
@@ -104,6 +112,7 @@ class Naqsha3D:
         # test-time augmentation: average with the horizontally flipped prediction
         o1 = m(x); o2 = m(torch.flip(x, [3]))
         room = (o1["room"].softmax(1) + torch.flip(o2["room"], [3]).softmax(1)) / 2
+        self._last_wall_prob = room[0, 2].cpu().numpy()
         icon = (o1["icon"].softmax(1) + torch.flip(o2["icon"], [3]).softmax(1)) / 2
         junc = (torch.sigmoid(o1["junction"]) + torch.flip(torch.sigmoid(o2["junction"]), [3])) / 2
         return room[0].argmax(0).byte().cpu().numpy(), icon[0].argmax(0).byte().cpu().numpy(), junc[0, 0].cpu().numpy()
@@ -124,13 +133,24 @@ class Naqsha3D:
         t0 = time.time()
         if hybrid:
             rm1, im1, junc = self.parse(parse_in, self.m2_m1)
+            wall_prob = self._last_wall_prob
             rsk, isk, _ = self.parse(canvas, self.m2_sk)
-            room = rsk.copy(); room[rsk == 2] = 0; room[rm1 == 2] = 2
+            room = rsk.copy(); room[rsk == 2] = 0; room[wall_prob > self.wall_thr] = 2
             icon = {"m1": im1, "sketch": isk}.get(self.icon_mode, np.where(im1 > 0, im1, isk))
+        elif clean is None and self.m2_768 is not None and not input_is_canvas:
+            hi = normalise_photo(img_rgb, size=768)
+            room, icon, junc = self.parse(hi, self.m2_768)
+            room = cv2.resize(room, (SIZE, SIZE), interpolation=cv2.INTER_NEAREST)
+            icon = cv2.resize(icon, (SIZE, SIZE), interpolation=cv2.INTER_NEAREST)
         else:
             room, icon, junc = self.parse(parse_in)
         t["m2"] = time.time() - t0
-        t0 = time.time(); g_px = vectorize(room, icon); t["vectorize"] = time.time() - t0
+        t0 = time.time()
+        if hybrid:
+            g_px = vectorize(room, icon, wall_prob=wall_prob, wall_thr=self.wall_thr, min_room_px=self.min_room_px)
+        else:
+            g_px = vectorize(room, icon)
+        t["vectorize"] = time.time() - t0
         g = P.from_pixels(g_px, plot=plot, width_ft=width_ft)
         if furnish and self.m3 is not None:
             t0 = time.time(); P.furnish_all(g, *self.m3, seed=seed, device=self.device); t["m3"] = time.time() - t0

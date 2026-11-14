@@ -20,7 +20,7 @@ Training ran on Kaggle (2× Tesla T4, mixed precision). Inference and the web ap
 | M5 textures | done | SD-Turbo with circular padding → 22 seamless materials |
 | Web app | done | Upload / camera, marla plot presets, one-tap room-type correction, English/Urdu edits, undo, share link, GLB/OBJ/PDF/JSON export |
 | Paired real sketches, local Pakistani test set, user study | **not done** | Needs the team's hand-drawn sketches and participants (see §7) |
-| Conditional-diffusion variant of M1 | **not done** | Dropped for GPU budget |
+| Conditional-diffusion variant of M1 | done (§9.3) | 43.7 M pixel DDPM at 256 px; worse than pix2pix at equal budget |
 
 ## 2. M1 Sketch2Plan
 
@@ -125,8 +125,9 @@ M5: SD-Turbo, 2 steps, 512 px, circular padding in every convolution → 22 seam
 * **Real sketches.** All sketch metrics are on *synthetic* sketches. The ~100 paired hand sketches, the 50–100 local
   Pakistani plans and the 10-person user study in the proposal require the team. `naqsha3d/evaluate.py` contains the
   metric code to reuse once those sketches exist.
-* Targets: wall IoU 0.787 vs ≥ 0.80 (missed); room count far below 70% (missed); time < 60 s (met).
-* M1 training was cut at epoch 26/30; the diffusion comparison for M1 was not run.
+* Targets: wall IoU 0.7996 at 768 px vs ≥ 0.80 (reached to 3 decimals, 0.0004 short; 0.787 when scored at 512 px);
+  room count 15.8% exact / 50% within ±1 vs 70% (missed); time < 60 s (met).
+* M1 training was cut at epoch 26/30. The diffusion variant got only 4 GPU-hours (10k steps) and is under-trained.
 * Room types are only CubiCasa classes (no "drawing room", "car porch", "servant quarter" from the model); the Pakistani
   types exist in the app as one-tap corrections and edit-agent targets.
 * Vectorisation v1 is Manhattan-first; curved walls are not supported.
@@ -134,5 +135,54 @@ M5: SD-Turbo, 2 steps, 512 px, circular padding in every convolution → 22 seam
 
 ## 8. Compute
 
-Kaggle GPU time ≈ 21 h (prep is CPU-only): M2 4.8 h, M1 5.2 h, M3 3.4 h, M4+M5 1.5 h, M4 v2 0.6 h, fine-tuning 3.0 h,
-evaluations 1 h.
+Kaggle GPU time ≈ 34 h over two weekly quotas (prep jobs are CPU-only): M2 4.8 h, M1 5.2 h, M3 3.4 h, M4+M5 1.5 h,
+M4 v2 0.6 h, fine-tuning 3.0 h, evaluations 1 h, room-count job 2.5 h, M2 at 768 px 4.6 h, diffusion 4.4 h.
+
+## 9. Improvement round
+
+### 9.1 Room count: recall-oriented walls + vectoriser tuned on validation
+The M1-branch parser was fine-tuned 8 more epochs with class-weighted CE (wall × 3) plus a Tversky loss (β = 0.7, so a
+missed wall pixel costs more than an extra one). Then 48 settings were searched **on 250 validation plans**: wall
+probability threshold {0.5, 0.4, 0.3, 0.2} × door-gap size {auto, 28, 48 px} × minimum room size {60, 120 px} × parser
+{before, after}. The best setting (recall parser, threshold 0.2, auto gap, min 120 px) was scored once on test:
+
+| Test (400 sketches, hybrid pipeline) | Exact count | Within ±1 | MAE | Mean rooms (GT 10.8) | Wall IoU |
+|---|---|---|---|---|---|
+| before | 13.5% | 40.5% | 2.33 | 8.7 | 0.636 |
+| after | **15.8%** | **50.2%** | **1.80** | 10.2 | 0.599 |
+
+Fewer rooms are merged, at the cost of thicker predicted walls (lower pixel IoU). The app uses these settings to build
+the room structure. The 70% target is still far away: the remaining errors are mostly small closets and corridors.
+
+### 9.2 M2 at 768 px
+A 768 px export of CubiCasa5K was made and M2 continued training from the 512 px checkpoint for 16 epochs (lr 3e-4).
+
+| Test (400 CubiCasa images) | Wall IoU | Room mIoU | Door F1 | Window F1 |
+|---|---|---|---|---|
+| M2 512 px (§3) | 0.787 | 0.651 | 0.870 | 0.835 |
+| M2 768 px, scored at 768 px | **0.7996** | 0.656 | 0.886 | 0.844 |
+| M2 768 px, scored at 512 px (same labels as row 1) | 0.787 | **0.661** | **0.893** | **0.862** |
+
+At its native resolution the 768 px model meets the 0.80 target to three decimals (0.7996, strictly 0.0004 below).
+Scored on the same 512 px labels as before, wall IoU is unchanged but rooms, doors and windows improve, so the gain is
+real but the higher wall number partly reflects the finer label grid. The app uses this model for clean CAD plans
+(M1 switched off).
+
+### 9.3 M1 conditional-diffusion variant
+Sketch-conditioned pixel-space DDPM (diffusers UNet2DModel, 43.7 M, cosine schedule, ε-prediction, EMA, sketch
+concatenated as 3 extra input channels), trained 4 h on one T4 (10,159 steps at batch 12 ≈ 29 epochs) at 256 px and
+sampled with DDIM (25 steps). Compared with pix2pix on the 400 test sketches, everything at 256 px:
+
+| | SSIM ↑ | FID ↓ | s / image (T4) | M2 wall IoU | M2 room mIoU | M2 door F1 |
+|---|---|---|---|---|---|---|
+| raw sketch | 0.691 | 121.1 | – | – | – | – |
+| **pix2pix (M1)** | **0.804** | **119.8** | **0.005** | **0.587** | **0.213** | 0.192 |
+| diffusion | 0.377 | 129.2 | 0.867 | 0.414 | 0.098 | **0.287** |
+
+With the same order of compute, the GAN is much better and about 170× faster. The diffusion samples
+(`results/diff/diff/m1_diffusion_samples.jpg`) have grey backgrounds and hallucinated wall fragments, the usual sign
+of an under-trained pixel diffusion model; it does draw door symbols more often (higher door F1). This supports the
+proposal's choice of a conditional GAN for M1 under a student GPU budget.
+
+*Note: two of these jobs first failed on a teammate's Kaggle account because that account has no GPU access
+(Kaggle requires phone verification); they were re-run on the main account after the weekly quota reset.*

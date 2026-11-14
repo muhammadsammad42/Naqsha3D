@@ -1,55 +1,93 @@
-[{"stream_name":"stderr","time":1.9548095490000001,"data":"/kaggle/src/script.py:5: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
-,{"stream_name":"stderr","time":1.954881967,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(_PKG))).extractall(\"/kaggle/tmp/src\")\n"}
-,{"stream_name":"stdout","time":6.775938578,"data":"\n"}
-,{"stream_name":"stdout","time":49.500082997,"data":"diffusion U-Net params 43.7M\n"}
-,{"stream_name":"stderr","time":60.651015723,"data":"Traceback (most recent call last):\n"}
-,{"stream_name":"stderr","time":60.652053165,"data":"  File \"/kaggle/src/script.py\", line 13, in \u003cmodule\u003e\n"}
-,{"stream_name":"stderr","time":60.652070574,"data":"    train_m1_diffusion.main([\"--data\", data, \"--out\", \"/kaggle/working/diff\", \"--m1\", f(\"/kaggle/input/**/m1_sketch2plan_G.pt\"),\n"}
-,{"stream_name":"stderr","time":60.652075094,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":60.652078639,"data":"                             \"--m2\", f(\"/kaggle/input/**/m2_planparser.pt\"), \"--time_budget_h\", \"4.0\", \"--bs\", \"24\"])\n"}
-,{"stream_name":"stderr","time":60.652082392,"data":"                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":60.652085626,"data":"  File \"/kaggle/tmp/src/naqsha3d/train_m1_diffusion.py\", line 100, in main\n"}
-,{"stream_name":"stderr","time":60.652088775,"data":"    pred = net(torch.cat([xt, sk], 1), t).sample\n"}
-,{"stream_name":"stderr","time":60.652091888,"data":"           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":60.652094931,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
-,{"stream_name":"stderr","time":60.652098126,"data":"    return self._call_impl(*args, **kwargs)\n"}
-,{"stream_name":"stderr","time":60.652101108,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":60.652104156,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
-,{"stream_name":"stderr","time":60.652107282,"data":"    return forward_call(*args, **kwargs)\n"}
-,{"stream_name":"stderr","time":60.652110285,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/parallel/data_parallel.py\", line 197, in forward\n"}
-,{"stream_name":"stderr","time":60.652113506,"data":"    outputs = self.parallel_apply(replicas, inputs, module_kwargs)\n"}
-,{"stream_name":"stderr","time":60.652116616,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/parallel/data_parallel.py\", line 214, in parallel_apply\n"}
-,{"stream_name":"stderr","time":60.652119758,"data":"    return parallel_apply(\n"}
-,{"stream_name":"stderr","time":60.652122744,"data":"        replicas, inputs, kwargs, self.device_ids[: len(replicas)]\n"}
-,{"stream_name":"stderr","time":60.652125808,"data":"    )\n"}
-,{"stream_name":"stderr","time":60.652128858,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/parallel/parallel_apply.py\", line 144, in parallel_apply\n"}
-,{"stream_name":"stderr","time":60.652131978,"data":"    output.reraise()\n"}
-,{"stream_name":"stderr","time":60.652135362,"data":"    ~~~~~~~~~~~~~~^^\n"}
-,{"stream_name":"stderr","time":60.652138332,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/_utils.py\", line 785, in reraise\n"}
-,{"stream_name":"stderr","time":60.652141432,"data":"    raise exception\n"}
-,{"stream_name":"stderr","time":60.652155308,"data":"UnboundLocalError: Caught UnboundLocalError in replica 0 on device 0.\n"}
-,{"stream_name":"stderr","time":60.652157988,"data":"Original Traceback (most recent call last):\n"}
-,{"stream_name":"stderr","time":60.652160386,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/parallel/parallel_apply.py\", line 114, in _worker\n"}
-,{"stream_name":"stderr","time":60.652162913,"data":"    output = module(*input, **kwargs)\n"}
-,{"stream_name":"stderr","time":60.652165805,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
-,{"stream_name":"stderr","time":60.65216839,"data":"    return self._call_impl(*args, **kwargs)\n"}
-,{"stream_name":"stderr","time":60.652170754,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":60.652173075,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
-,{"stream_name":"stderr","time":60.652175588,"data":"    return forward_call(*args, **kwargs)\n"}
-,{"stream_name":"stderr","time":60.652178004,"data":"  File \"/usr/local/lib/python3.13/dist-packages/diffusers/models/unets/unet_2d.py\", line 292, in forward\n"}
-,{"stream_name":"stderr","time":60.652180541999996,"data":"    t_emb = t_emb.to(dtype=self.dtype)\n"}
-,{"stream_name":"stderr","time":60.652182887,"data":"                           ^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":60.65218525,"data":"  File \"/usr/local/lib/python3.13/dist-packages/diffusers/models/modeling_utils.py\", line 2102, in dtype\n"}
-,{"stream_name":"stderr","time":60.652187854,"data":"    return get_parameter_dtype(self)\n"}
-,{"stream_name":"stderr","time":60.652190202,"data":"  File \"/usr/local/lib/python3.13/dist-packages/diffusers/models/modeling_utils.py\", line 207, in get_parameter_dtype\n"}
-,{"stream_name":"stderr","time":60.652192764,"data":"    def find_tensor_attributes(module: nn.Module) -\u003e list[tuple[str, Tensor]]:\n"}
-,{"stream_name":"stderr","time":60.652195282,"data":"                                                          ^^^^^\n"}
-,{"stream_name":"stderr","time":60.652197673,"data":"UnboundLocalError: cannot access local variable 'tuple' where it is not associated with a value\n"}
-,{"stream_name":"stderr","time":60.652200262,"data":"\n"}
-,{"stream_name":"stderr","time":70.038390016,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":70.038422483,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":70.320100575,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":70.320132016,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":71.130179181,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
-,{"stream_name":"stderr","time":72.18840369,"data":"[NbConvertApp] Writing 361374 bytes to __results__.html\n"}
+[{"stream_name":"stderr","time":0.648917312,"data":"/kaggle/src/script.py:5: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":0.64898822,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(_PKG))).extractall(\"/kaggle/tmp/src\")\n"}
+,{"stream_name":"stdout","time":4.382120197,"data":"\n"}
+,{"stream_name":"stdout","time":38.147551272,"data":"diffusion U-Net params 43.7M\n"}
+,{"stream_name":"stdout","time":753.380495493,"data":"{\"step\": 500, \"loss\": 0.011797336861491203, \"hours\": 0.19739896145131852}\n"}
+,{"stream_name":"stdout","time":1460.828833338,"data":"{\"step\": 1000, \"loss\": 0.01348043978214264, \"hours\": 0.39391236676110164}\n"}
+,{"stream_name":"stdout","time":2168.314795472,"data":"{\"step\": 1500, \"loss\": 0.010725431144237518, \"hours\": 0.5904362572564019}\n"}
+,{"stream_name":"stdout","time":2876.641300971,"data":"{\"step\": 2000, \"loss\": 0.004686949774622917, \"hours\": 0.7871936463647419}\n"}
+,{"stream_name":"stdout","time":3584.436782508,"data":"{\"step\": 2500, \"loss\": 0.010261982679367065, \"hours\": 0.9838035200039545}\n"}
+,{"stream_name":"stdout","time":4291.976789046,"data":"{\"step\": 3000, \"loss\": 0.006086062639951706, \"hours\": 1.1803423869609833}\n"}
+,{"stream_name":"stdout","time":5000.791742486,"data":"{\"step\": 3500, \"loss\": 0.005221043713390827, \"hours\": 1.3772354394859738}\n"}
+,{"stream_name":"stdout","time":5708.463213506,"data":"{\"step\": 4000, \"loss\": 0.005212837364524603, \"hours\": 1.5738108699189293}\n"}
+,{"stream_name":"stdout","time":6417.121636995,"data":"{\"step\": 4500, \"loss\": 0.006543297320604324, \"hours\": 1.7706604156891506}\n"}
+,{"stream_name":"stdout","time":7125.656921112,"data":"{\"step\": 5000, \"loss\": 0.007646567188203335, \"hours\": 1.9674757777982288}\n"}
+,{"stream_name":"stdout","time":7834.249281162,"data":"{\"step\": 5500, \"loss\": 0.002970254048705101, \"hours\": 2.164306982954343}\n"}
+,{"stream_name":"stdout","time":8543.627658933,"data":"{\"step\": 6000, \"loss\": 0.011845613829791546, \"hours\": 2.3613565164804458}\n"}
+,{"stream_name":"stdout","time":9252.641243413,"data":"{\"step\": 6500, \"loss\": 0.00417452584952116, \"hours\": 2.5583047330379487}\n"}
+,{"stream_name":"stdout","time":9961.59532207,"data":"{\"step\": 7000, \"loss\": 0.004636854864656925, \"hours\": 2.7552364202340445}\n"}
+,{"stream_name":"stdout","time":10671.044333743,"data":"{\"step\": 7500, \"loss\": 0.008979689329862595, \"hours\": 2.952305599053701}\n"}
+,{"stream_name":"stdout","time":11379.766227356,"data":"{\"step\": 8000, \"loss\": 0.003072065766900778, \"hours\": 3.149172778858079}\n"}
+,{"stream_name":"stdout","time":12089.148575494,"data":"{\"step\": 8500, \"loss\": 0.004690579138696194, \"hours\": 3.346223452091217}\n"}
+,{"stream_name":"stdout","time":12798.321221303,"data":"{\"step\": 9000, \"loss\": 0.0037543463986366987, \"hours\": 3.543215821054247}\n"}
+,{"stream_name":"stdout","time":13507.70745093,"data":"{\"step\": 9500, \"loss\": 0.003967634402215481, \"hours\": 3.7402676039271885}\n"}
+,{"stream_name":"stdout","time":14217.384629184,"data":"{\"step\": 10000, \"loss\": 0.005173574201762676, \"hours\": 3.9374001140064663}\n"}
+,{"stream_name":"stderr","time":14963.157852802,"data":"Downloading: \"https://github.com/toshas/torch-fidelity/releases/download/v0.2.0/weights-inception-2015-12-05-6726825d.pth\" to /root/.cache/torch/hub/checkpoints/weights-inception-2015-12-05-6726825d.pth\n"}
+,{"stream_name":"stderr","time":14964.463415348,"data":"\r  0%|          | 0.00/91.2M [00:00\u003c?, ?B/s]\r 11%|█         | 10.1M/91.2M [00:00\u003c00:01, 83.3MB/s]\r 22%|██▏       | 20.1M/91.2M [00:00\u003c00:00, 91.8MB/s]\r 34%|███▍      | 31.0M/91.2M [00:00\u003c00:00, 101MB/s] \r 45%|████▌     | 41.1M/91.2M [00:00\u003c00:00, 102MB/s]\r 57%|█████▋    | 51.8M/91.2M [00:00\u003c00:00, 105MB/s]\r 68%|██████▊   | 61.9M/91.2M [00:00\u003c00:00, 99.5MB/s]\r 78%|███████▊  | 71.5M/91.2M [00:00\u003c00:00, 96.2MB/s]\r 89%|████████▊ | 80.8M/91.2M [00:00\u003c00:00, 94.9MB/s]\r 99%|█████████▉| 90.5M/91.2M [00:00\u003c00:00, 96.8MB/s]\r100%|██████████| 91.2M/91.2M [00:00\u003c00:00, 97.5MB/s]\n"}
+,{"stream_name":"stdout","time":14980.052792039,"data":"TEST {\n"}
+,{"stream_name":"stdout","time":14980.052830271,"data":" \"n\": 400,\n"}
+,{"stream_name":"stdout","time":14980.052833914,"data":" \"resolution\": 256,\n"}
+,{"stream_name":"stdout","time":14980.052836543,"data":" \"train_steps\": 10159,\n"}
+,{"stream_name":"stdout","time":14980.052839191,"data":" \"ssim\": {\n"}
+,{"stream_name":"stdout","time":14980.052841759,"data":"  \"raw_sketch\": 0.6907446084473082,\n"}
+,{"stream_name":"stdout","time":14980.052844415,"data":"  \"pix2pix\": 0.8041545345113854,\n"}
+,{"stream_name":"stdout","time":14980.052846897,"data":"  \"diffusion\": 0.3766896121943502\n"}
+,{"stream_name":"stdout","time":14980.052849471,"data":" },\n"}
+,{"stream_name":"stdout","time":14980.052851877,"data":" \"fid\": {\n"}
+,{"stream_name":"stdout","time":14980.052854308,"data":"  \"raw_sketch\": 121.07677459716797,\n"}
+,{"stream_name":"stdout","time":14980.052856815,"data":"  \"pix2pix\": 119.76634216308594,\n"}
+,{"stream_name":"stdout","time":14980.052859288,"data":"  \"diffusion\": 129.208984375\n"}
+,{"stream_name":"stdout","time":14980.052861737,"data":" },\n"}
+,{"stream_name":"stdout","time":14980.052864064,"data":" \"sec_per_image_T4\": {\n"}
+,{"stream_name":"stdout","time":14980.052866492,"data":"  \"pix2pix_512\": 0.004616601467132568,\n"}
+,{"stream_name":"stdout","time":14980.052869077,"data":"  \"diffusion_25_steps_256\": 0.8674514621496201\n"}
+,{"stream_name":"stdout","time":14980.052872031,"data":" },\n"}
+,{"stream_name":"stdout","time":14980.052874413,"data":" \"downstream_M2\": {\n"}
+,{"stream_name":"stdout","time":14980.052876857,"data":"  \"diffusion\": {\n"}
+,{"stream_name":"stdout","time":14980.052879343,"data":"   \"wall_iou\": 0.41378915524665927,\n"}
+,{"stream_name":"stdout","time":14980.052881868,"data":"   \"room_miou\": 0.0978386047220582,\n"}
+,{"stream_name":"stdout","time":14980.052884323,"data":"   \"n\": 400,\n"}
+,{"stream_name":"stdout","time":14980.052886762,"data":"   \"window_precision\": 0.190445655658865,\n"}
+,{"stream_name":"stdout","time":14980.052889275,"data":"   \"window_recall\": 0.18327676643011417,\n"}
+,{"stream_name":"stdout","time":14980.052891765,"data":"   \"window_f1\": 0.18679245283018867,\n"}
+,{"stream_name":"stdout","time":14980.052894201,"data":"   \"window_pixel_iou\": 0.16290903151639266,\n"}
+,{"stream_name":"stdout","time":14980.052896691,"data":"   \"door_precision\": 0.24778280542986425,\n"}
+,{"stream_name":"stdout","time":14980.05289915,"data":"   \"door_recall\": 0.34003974167908596,\n"}
+,{"stream_name":"stdout","time":14980.052901595,"data":"   \"door_f1\": 0.28667155271699296,\n"}
+,{"stream_name":"stdout","time":14980.052904043,"data":"   \"door_pixel_iou\": 0.21984599974660002\n"}
+,{"stream_name":"stdout","time":14980.052906553,"data":"  },\n"}
+,{"stream_name":"stdout","time":14980.052908935,"data":"  \"pix2pix_256\": {\n"}
+,{"stream_name":"stdout","time":14980.052911367,"data":"   \"wall_iou\": 0.5866246227468573,\n"}
+,{"stream_name":"stdout","time":14980.052913819,"data":"   \"room_miou\": 0.21308169788553483,\n"}
+,{"stream_name":"stdout","time":14980.052916266,"data":"   \"n\": 400,\n"}
+,{"stream_name":"stdout","time":14980.052928851,"data":"   \"window_precision\": 0.5327731092436975,\n"}
+,{"stream_name":"stdout","time":14980.052931438,"data":"   \"window_recall\": 0.19561863622338785,\n"}
+,{"stream_name":"stdout","time":14980.052933869,"data":"   \"window_f1\": 0.28616565109456105,\n"}
+,{"stream_name":"stdout","time":14980.052936313,"data":"   \"window_pixel_iou\": 0.2693266238628539,\n"}
+,{"stream_name":"stdout","time":14980.052938743,"data":"   \"door_precision\": 0.28084493518963033,\n"}
+,{"stream_name":"stdout","time":14980.052941189,"data":"   \"door_recall\": 0.1453055141579732,\n"}
+,{"stream_name":"stdout","time":14980.052943601,"data":"   \"door_f1\": 0.1915207071533803,\n"}
+,{"stream_name":"stdout","time":14980.052946172,"data":"   \"door_pixel_iou\": 0.20257188359782957\n"}
+,{"stream_name":"stdout","time":14980.052948679,"data":"  },\n"}
+,{"stream_name":"stdout","time":14980.052951035,"data":"  \"pix2pix_512\": {\n"}
+,{"stream_name":"stdout","time":14980.052953439,"data":"   \"wall_iou\": 0.5831174301460382,\n"}
+,{"stream_name":"stdout","time":14980.052955843,"data":"   \"room_miou\": 0.21161578906483838,\n"}
+,{"stream_name":"stdout","time":14980.052958295,"data":"   \"n\": 400,\n"}
+,{"stream_name":"stdout","time":14980.052960655,"data":"   \"window_precision\": 0.5318385650224215,\n"}
+,{"stream_name":"stdout","time":14980.052963091,"data":"   \"window_recall\": 0.18296821968528232,\n"}
+,{"stream_name":"stdout","time":14980.052965527,"data":"   \"window_f1\": 0.27226813590449955,\n"}
+,{"stream_name":"stdout","time":14980.052967933,"data":"   \"window_pixel_iou\": 0.25884594239638375,\n"}
+,{"stream_name":"stdout","time":14980.052970383,"data":"   \"door_precision\": 0.18568056648308418,\n"}
+,{"stream_name":"stdout","time":14980.052972933,"data":"   \"door_recall\": 0.11723795330352707,\n"}
+,{"stream_name":"stdout","time":14980.052975358,"data":"   \"door_f1\": 0.14372716199756394,\n"}
+,{"stream_name":"stdout","time":14980.052977897,"data":"   \"door_pixel_iou\": 0.18046311111556962\n"}
+,{"stream_name":"stdout","time":14980.052980345,"data":"  }\n"}
+,{"stream_name":"stdout","time":14980.052982663,"data":" }\n"}
+,{"stream_name":"stdout","time":14980.052984985,"data":"}\n"}
+,{"stream_name":"stderr","time":14986.646614194,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":14986.646644593,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":14986.85606462,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":14986.856089171,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":14987.587413792,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":14988.417489808,"data":"[NbConvertApp] Writing 362242 bytes to __results__.html\n"}
 ]

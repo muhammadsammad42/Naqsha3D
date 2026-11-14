@@ -26,7 +26,8 @@ python3 -m venv .venv && . .venv/bin/activate
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt
 # weights/ must contain m1_sketch2plan_G.pt, m2_planparser.pt, m2_planparser_ft_m1.pt, m2_planparser_ft_sketch.pt,
-# m3_layoutformer.pt and textures/ (all already present in this folder)
+# m2_planparser_ft_m1_recall.pt, m2_planparser_768.pt, m3_layoutformer.pt and textures/
+# (download them from the GitHub releases weights-v1 and weights-v2)
 python -m uvicorn server.app:app --port 8000      # open http://localhost:8000
 ```
 

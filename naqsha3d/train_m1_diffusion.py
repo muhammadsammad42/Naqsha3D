@@ -81,6 +81,7 @@ def main(argv=None):
     os.makedirs(a.out, exist_ok=True)
     dev = torch.device("cuda")
     unet = make_unet().to(dev)
+    unet.enable_gradient_checkpointing()  # fits a T4 (16 GB) at 256 px
     print("diffusion U-Net params %.1fM" % (sum(p.numel() for p in unet.parameters()) / 1e6), flush=True)
     ema = copy.deepcopy(unet).eval().requires_grad_(False)
     net = unet  # single GPU: diffusers models break under nn.DataParallel (dtype lookup on replicas)
