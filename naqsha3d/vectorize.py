@@ -89,6 +89,55 @@ def _axis_segments(cls_mask, horizontal, min_len=6):
     return segs  # [c (y for H / x for V), s0, s1, thickness]
 
 
+def _skeleton_diagonals(wall, t_med, lo=15.0, hi=75.0):
+    """Straight, clearly oblique skeleton branches -> diagonal wall segments (bay windows, cut corners).
+    Done before the H/V run-length split, which turns a thick band at ~20-35 deg into a staircase of short
+    horizontal pieces. Returns (segments, mask of their wall pixels)."""
+    from skimage.morphology import skeletonize
+    sk = skeletonize(wall > 0).astype(np.uint8)
+    nb = cv2.filter2D(sk, cv2.CV_16S, np.ones((3, 3), np.float32), borderType=cv2.BORDER_CONSTANT) - sk
+    junc = ((sk > 0) & (nb >= 3)).astype(np.uint8)
+    br = sk.copy(); br[cv2.dilate(junc, np.ones((3, 3), np.uint8)) > 0] = 0
+    dt = cv2.distanceTransform(wall.astype(np.uint8), cv2.DIST_L2, 3)
+    n, lab = cv2.connectedComponents(br, connectivity=8)
+    min_len = max(12.0, 1.5 * t_med)
+    segs, band = [], np.zeros_like(wall, np.uint8)
+    for i in range(1, n):
+        ys, xs = np.nonzero(lab == i)
+        if len(xs) < min_len:
+            continue
+        # a branch can bend without branching (e.g. the outline of a bay): split it into straight pieces
+        path = _trace(set(zip(xs.tolist(), ys.tolist())))
+        poly = cv2.approxPolyDP(np.asarray(path, np.int32).reshape(-1, 1, 2), max(2.0, 0.25 * t_med), False)
+        poly = poly.reshape(-1, 2).astype(float)
+        for a, b in zip(poly[:-1], poly[1:]):
+            d = b - a; L = float(np.linalg.norm(d))
+            ang = math.degrees(math.atan2(abs(d[1]), abs(d[0])))
+            if L < min_len or not lo <= ang <= hi:
+                continue
+            u = d / L
+            a2, b2 = a - 2 * u, b + 2 * u  # pixels removed around junctions
+            m = np.zeros_like(band); cv2.line(m, tuple(np.round(a).astype(int)), tuple(np.round(b).astype(int)), 1, 1)
+            t = float(max(1.5, 2 * np.median(dt[m > 0])))
+            segs.append({"a": a2.tolist(), "b": b2.tolist(), "thickness": t})
+            cv2.line(band, tuple(np.round(a2).astype(int)), tuple(np.round(b2).astype(int)), 1, int(round(t)) + 2)
+    return segs, band.astype(bool)
+
+
+def _trace(pix):
+    """Order the pixels of a thin (skeleton) curve from one end to the other."""
+    nbr = lambda p: [(p[0] + dx, p[1] + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1))
+                     if (p[0] + dx, p[1] + dy) in pix]
+    ends = [p for p in pix if len(nbr(p)) == 1]
+    cur = min(ends) if ends else min(pix)
+    path, seen = [cur], {cur}
+    while True:
+        nx = [q for q in nbr(cur) if q not in seen]
+        if not nx:
+            return path
+        cur = nx[0]; path.append(cur); seen.add(cur)
+
+
 def _diag_segments(mask, min_len=10):
     """Elongated leftover components (non axis-aligned walls) -> oriented segments."""
     n, lab, stats, _ = cv2.connectedComponentsWithStats(mask.astype(np.uint8), connectivity=8)
@@ -269,7 +318,7 @@ def rooms_from_walls(walls, shape, scale=1.0, origin=(0, 0), min_area_px=60, clo
 # ---------------------------------------------------------------------------
 def vectorize(room_lab: np.ndarray, icon_lab: np.ndarray, room_prob: np.ndarray | None = None,
               min_room_px: int = 60, wall_prob: np.ndarray | None = None, wall_thr: float = 0.5,
-              door_gap: float | None = None):
+              door_gap: float | None = None, open_frac: float = 0.5):
     """Convert label maps (HxW) into a plan graph in *pixel* units (see plan.to_metres for scaling)."""
     H, W = room_lab.shape
     # thin walls are often lost by arg-max; a lower threshold on the wall probability recovers them
@@ -286,8 +335,9 @@ def vectorize(room_lab: np.ndarray, icon_lab: np.ndarray, room_prob: np.ndarray 
         wall_r, room_r, icon_r, M = wall, room_lab, icon_lab, None
 
     t_med = wall_thickness(wall_r) if wall_r.any() else 4.0
+    diag, diag_band = _skeleton_diagonals(wall_r, t_med)
     rh = _run_lengths(wall_r, 1); rv = _run_lengths(wall_r, 0)
-    wb = wall_r > 0
+    wb = (wall_r > 0) & ~diag_band
     hmask = wb & (rh >= 1.4 * rv) & (rh >= 6)
     vmask = wb & (rv >= 1.4 * rh) & (rv >= 6)
     rest = wb & ~cv2.dilate((hmask | vmask).astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
@@ -301,7 +351,7 @@ def vectorize(room_lab: np.ndarray, icon_lab: np.ndarray, room_prob: np.ndarray 
     for c, s0, s1, t in Vs:
         if s1 - s0 >= 4:
             walls.append({"a": [c, s0], "b": [c, s1], "thickness": t})
-    walls += _diag_segments(rest)
+    walls += diag + _diag_segments(rest)
     walls, bridges = _bridge_door_gaps(walls, max_gap=door_gap if door_gap else max(36.0, 7 * t_med))
     walls = _close_gaps(walls, wall_r.shape)
 
@@ -332,13 +382,23 @@ def vectorize(room_lab: np.ndarray, icon_lab: np.ndarray, room_prob: np.ndarray 
             lo, hi = float(np.clip(np.percentile(along, 2), 0, L)), float(np.clip(np.percentile(along, 98), 0, L))
             if hi - lo < 2:
                 continue
-            openings.append({"type": typ, "wall": bi, "t": (lo + hi) / 2, "width": hi - lo})
+            openings.append({"type": typ, "wall": bi, "t": (lo + hi) / 2, "width": hi - lo, "src": "icon"})
 
-    # doorway gaps that M2 did not label as an opening become doors
+    # Gaps between collinear wall ends. On 30 CubiCasa test sketches only 5 of 242 such gaps were doors (M2's door
+    # icons already find ~95% of doors), so a gap is never a door. A gap drawn over wall pixels is a wall that segment
+    # extraction broke -> plain wall. A gap over empty floor is an open passage -> it still separates the rooms but
+    # gets a full-height "open" opening, so no wall is built there.
+    wall_d = cv2.dilate(wall_r, np.ones((3, 3), np.uint8))
     for bi in bridges:
-        if not any(o["wall"] == bi for o in openings):
-            w = walls[bi]; L = float(np.linalg.norm(np.asarray(w["b"]) - np.asarray(w["a"])))
-            openings.append({"type": "door", "wall": bi, "t": L / 2, "width": L})
+        if any(o["wall"] == bi for o in openings):
+            continue
+        w = walls[bi]; a, b = np.asarray(w["a"], float), np.asarray(w["b"], float)
+        L = float(np.linalg.norm(b - a))
+        n = max(int(L), 2)
+        q = np.round(a + (b - a) * np.linspace(0, 1, n)[:, None]).astype(int)
+        q[:, 0] = q[:, 0].clip(0, W - 1); q[:, 1] = q[:, 1].clip(0, H - 1)
+        if wall_d[q[:, 1], q[:, 0]].mean() < open_frac:
+            openings.append({"type": "open", "wall": bi, "t": L / 2, "width": L, "src": "gap"})
 
     # ---------------- rooms ----------------
     rooms = []

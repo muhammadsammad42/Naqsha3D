@@ -76,6 +76,8 @@ def plan_pdf(g, title="Naqsha3D plan"):
         p0, p1 = opening_segment(g, o)
         a, b, L, u = wall_geom(w)
         n = np.array([-u[1], u[0]])
+        if o["type"] == "open":
+            continue
         if o["type"] == "window":
             for off in (-w["thickness"] / 2, 0, w["thickness"] / 2):
                 c.line(*T(p0 + n * off), *T(p1 + n * off))

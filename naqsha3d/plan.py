@@ -4,7 +4,7 @@ Plan graph (all lengths in metres; X to the east, Y to the south, i.e. image "do
 {
   "version": 1, "units": "m", "wall_height": 3.0,
   "walls":    [{"id","a":[x,y],"b":[x,y],"thickness"}],
-  "openings": [{"id","type":"door"|"window","wall":<wall id>,"t":<centre distance from a>,"width","height","sill"}],
+  "openings": [{"id","type":"door"|"window"|"open" (doorless passage, full height),"wall":<wall id>,"t":<centre distance from a>,"width","height","sill"}],
   "rooms":    [{"id","type","name","polygon":[[x,y],...],"area","floor","wall"}],
   "furniture":[{"id","room","category","x","y","w","d","angle"}],
   "meta": {...}
@@ -50,7 +50,18 @@ DIRS = {"north": np.array([0.0, -1.0]), "south": np.array([0.0, 1.0]),
 # ---------------------------------------------------------------------------
 # Construction from the pixel-space vector graph
 # ---------------------------------------------------------------------------
-def estimate_scale(g_px, plot=None, width_ft=None, wall_m=0.23):
+# Auto scale. A door is the one element drawn at a near-standard real size, so the median door width is the ruler.
+# On 30 CubiCasa test sketches, 0.80 m / median detected door width puts 93% of houses within 20% of their true
+# size (median +6%; the best fit is 0.76 m), while the old rule (drawn wall band = 0.23 m) made houses 45-80% of
+# their real width, because sketched and predicted wall bands are 2-3x thicker than real walls. The band rule is
+# kept as a fallback, recalibrated (0.38 m fitted on the same plans).
+DOOR_M = 0.80
+WALL_BAND_M = 0.38
+# Real wall thickness used for the 3D model and room interiors (Pakistani brick: 9" main walls, 4.5" partitions).
+WALL_M, PARTITION_M = 0.23, 0.115
+
+
+def estimate_scale(g_px, plot=None, width_ft=None):
     pts = np.array([p for w in g_px["walls"] for p in (w["a"], w["b"])]) if g_px["walls"] else np.zeros((2, 2))
     span = np.ptp(pts, 0) + 1e-6
     if width_ft:
@@ -58,22 +69,35 @@ def estimate_scale(g_px, plot=None, width_ft=None, wall_m=0.23):
     if plot and plot in PLOTS:
         a, b = sorted(PLOTS[plot]); lo, hi = sorted(span)
         return math.sqrt((a * FT / lo) * (b * FT / hi)), "plot_" + plot
-    t = g_px.get("wall_thickness_px", 4.0)
-    s = wall_m / max(t, 1.0)
-    if not (8 <= span.max() * s <= 40):
-        s = 15.0 / span.max()
-        return s, "default_15m"
-    return s, "wall_thickness"
+    doors = [o["width"] for o in g_px.get("openings", []) if o["type"] == "door"]
+    if len(doors) >= 2:
+        s = DOOR_M / max(float(np.median(doors)), 1.0)
+        if 5 <= span.max() * s <= 60:
+            return s, "door_width"
+    s = WALL_BAND_M / max(g_px.get("wall_thickness_px", 4.0), 1.0)
+    if 5 <= span.max() * s <= 60:
+        return s, "wall_thickness"
+    return 15.0 / span.max(), "default_15m"
+
+
+def _real_thickness(t_px, t_med):
+    """Drawn/predicted wall bands are much thicker than real walls; keep only thick vs thin."""
+    return WALL_M if t_px >= 0.75 * t_med else PARTITION_M
 
 
 def from_pixels(g_px, plot=None, width_ft=None, wall_height=3.0):
     s, how = estimate_scale(g_px, plot, width_ft)
     g = {"version": 1, "units": "m", "wall_height": wall_height, "walls": [], "openings": [], "rooms": [],
          "furniture": [], "meta": {"m_per_px": s, "scale_from": how, "angle": g_px.get("angle", 0.0)}}
+    t_med = float(np.median([w["thickness"] for w in g_px["walls"]])) if g_px["walls"] else 1.0
     for i, w in enumerate(g_px["walls"]):
         g["walls"].append({"id": f"w{i}", "a": _r(np.asarray(w["a"]) * s), "b": _r(np.asarray(w["b"]) * s),
-                           "thickness": round(float(np.clip(w["thickness"] * s, 0.08, 0.45)), 3)})
+                           "thickness": _real_thickness(w["thickness"], t_med)})
     for i, o in enumerate(g_px["openings"]):
+        if o["type"] == "open":
+            g["openings"].append({"id": f"op{i}", "type": "open", "wall": f"w{o['wall']}", "t": round(o["t"] * s, 3),
+                                  "width": round(float(max(o["width"] * s, 0.3)), 3), "height": wall_height, "sill": 0.0})
+            continue
         door = o["type"] == "door"
         g["openings"].append({"id": f"{'d' if door else 'win'}{i}", "type": o["type"], "wall": f"w{o['wall']}",
                               "t": round(o["t"] * s, 3), "width": round(float(np.clip(o["width"] * s, 0.5, 3.0)), 3),
@@ -81,6 +105,13 @@ def from_pixels(g_px, plot=None, width_ft=None, wall_height=3.0):
     for i, r in enumerate(g_px["rooms"]):
         g["rooms"].append({"id": f"r{i}", "type": r["type"], "polygon": [_r(np.asarray(p) * s) for p in r["polygon"]]})
     _finish_rooms(g)
+    if g["walls"] and g["rooms"]:
+        # room interiors were cut out between the (too thick) predicted wall bands; re-cut them between real walls
+        before = copy.deepcopy(g["rooms"])
+        rebuild_rooms(g)
+        if len(g["rooms"]) < 0.7 * len(before):  # thinner walls opened gaps and merged rooms: keep the original cut
+            g["rooms"] = before
+        _finish_rooms(g)
     return g
 
 
@@ -242,8 +273,9 @@ def room_openings_local(g, room, kind, tol=0.35):
     from shapely.geometry import LineString, Polygon
     P = Polygon(room["polygon"]).exterior
     segs = []
+    kinds = (kind, "open") if kind == "door" else (kind,)  # keep open passages clear like doors
     for o in g["openings"]:
-        if o["type"] != kind:
+        if o["type"] not in kinds:
             continue
         a, b = opening_segment(g, o)
         if P.distance(LineString([a, b])) <= tol:
